@@ -1,0 +1,21 @@
+
+> quiet-brew-frontend@0.1.0 dev
+> next dev -p 3000
+
+  ▲ Next.js 14.2.5
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 1274ms
+ ○ Compiling / ...
+ ✓ Compiled / in 1572ms (460 modules)
+ GET / 200 in 1697ms
+ GET / 200 in 58ms
+ ✓ Compiled in 167ms (460 modules)
+ ✓ Compiled in 102ms (446 modules)
+ GET / 200 in 54ms
+ ✓ Compiled /_not-found in 163ms (449 modules)
+ GET /_next/static/css/app/layout.css?v=1773461796218 404 in 227ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 96ms
+ GET /_next/static/chunks/app/page.js 404 in 95ms
+ GET /_next/static/chunks/main-app.js?v=1773461796218 404 in 95ms

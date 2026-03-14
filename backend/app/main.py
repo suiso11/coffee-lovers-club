@@ -53,6 +53,16 @@ def build_analyzer() -> Analyzer:
     return Analyzer(x_client=x_client, gemini_client=gemini_client)
 
 
+@app.get("/")
+def root() -> dict:
+    return {
+        "service": settings.app_name,
+        "frontend": "http://127.0.0.1:3000",
+        "health": "/api/health",
+        "note": "Frontend runs on port 3000. This backend serves API routes under /api.",
+    }
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {"ok": True}
