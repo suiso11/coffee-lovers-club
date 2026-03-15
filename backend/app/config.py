@@ -4,6 +4,10 @@
 class Settings(BaseModel):
     app_name: str = "Quiet Brew Shield API"
     x_bearer_token: str | None = None
+    x_user_id: str | None = None
+    x_username: str | None = None
+    x_timeline_mode: str = "user"
+    x_max_results: int = 20
     vertex_project_id: str | None = None
     vertex_location: str = "us-central1"
     gemini_flash_model: str = "gemini-1.5-flash"
@@ -16,6 +20,10 @@ def load_settings() -> Settings:
 
     return Settings(
         x_bearer_token=os.getenv("X_BEARER_TOKEN"),
+        x_user_id=os.getenv("X_USER_ID"),
+        x_username=os.getenv("X_USERNAME"),
+        x_timeline_mode=os.getenv("X_TIMELINE_MODE", "user"),
+        x_max_results=int(os.getenv("X_MAX_RESULTS", "20")),
         vertex_project_id=os.getenv("VERTEX_PROJECT_ID"),
         vertex_location=os.getenv("VERTEX_LOCATION", "us-central1"),
         gemini_flash_model=os.getenv("GEMINI_FLASH_MODEL", "gemini-1.5-flash"),

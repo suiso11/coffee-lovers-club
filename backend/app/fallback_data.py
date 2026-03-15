@@ -26,4 +26,6 @@ FALLBACK_RESULT = {
     "score": 0.73,
     "summary": "Several posts include hostile tone and anxiety-amplifying framing.",
     "source_ids": ["1900000000000000001", "1900000000000000002", "1900000000000000004"],
+    "emotions": ["anxiety", "anger", "fatigue"],
+    "timeline_mode": "user",
 }

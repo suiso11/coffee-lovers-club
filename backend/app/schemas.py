@@ -17,12 +17,18 @@ class AnalysisResult(BaseModel):
     score: float
     summary: str
     source_ids: list[str]
+    emotions: list[str] = []
+    timeline_mode: str = "user"
     fallback_used: bool = False
     language_breakdown: dict[str, int] = {"ja": 0, "en": 0, "other": 0}
 
 
 class SessionEndRequest(BaseModel):
     session_id: str
+    timeline_mode: str = Field(default="user", pattern="^(home|user)$")
+    x_user_id: str | None = None
+    x_username: str | None = None
+    max_results: int = Field(default=20, ge=5, le=100)
 
 
 class SessionEndResponse(BaseModel):

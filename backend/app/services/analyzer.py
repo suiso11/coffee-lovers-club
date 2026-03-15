@@ -26,8 +26,19 @@ class Analyzer:
         self.x_client = x_client
         self.gemini_client = gemini_client
 
-    async def analyze(self) -> AnalysisResult:
-        posts, x_fallback = await self.x_client.fetch_or_fallback()
+    async def analyze(
+        self,
+        timeline_mode: str = "user",
+        x_user_id: str | None = None,
+        x_username: str | None = None,
+        max_results: int = 20,
+    ) -> AnalysisResult:
+        posts, x_fallback = await self.x_client.fetch_or_fallback(
+            timeline_mode=timeline_mode,
+            x_user_id=x_user_id,
+            x_username=x_username,
+            max_results=max_results,
+        )
 
         normalized = []
         counter = Counter()
@@ -43,6 +54,8 @@ class Analyzer:
             score=float(llm_result["score"]),
             summary=str(llm_result["summary"]),
             source_ids=[str(x) for x in llm_result["source_ids"]],
+            emotions=[str(x) for x in llm_result.get("emotions", [])],
+            timeline_mode=timeline_mode,
             fallback_used=bool(x_fallback or llm_fallback),
             language_breakdown={
                 "ja": counter.get("ja", 0),

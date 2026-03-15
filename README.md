@@ -25,6 +25,34 @@ npm run dev
 
 Open: http://127.0.0.1:3000
 
+## Real X + Vertex AI
+Set `backend/.env` from `backend/.env.example` and enable real APIs.
+
+```powershell
+USE_REAL_APIS=true
+X_BEARER_TOKEN=...
+X_USER_ID=...
+# or X_USERNAME=...
+X_TIMELINE_MODE=user
+X_MAX_RESULTS=20
+VERTEX_PROJECT_ID=your-gcp-project
+VERTEX_LOCATION=us-central1
+```
+
+Vertex AI uses Application Default Credentials. On local development, run:
+
+```powershell
+gcloud auth application-default login
+```
+
+Example analysis request:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/session/end `
+  -ContentType "application/json" `
+  -Body '{"session_id":"YOUR_SESSION_ID","timeline_mode":"user","x_username":"googledevjp","max_results":10}'
+```
+
 ## Demo mode / fallback
 - Default `.env`: `USE_REAL_APIS=false`
 - This intentionally forces fallback fixed data, so demo always continues.

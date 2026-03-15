@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import json
 from typing import Any
@@ -28,34 +28,62 @@ class GeminiClient:
             raise RuntimeError("Vertex project is missing")
 
         from vertexai import init
-        from vertexai.generative_models import GenerativeModel
+        from vertexai.generative_models import GenerationConfig, GenerativeModel
 
         init(project=self.project_id, location=self.location)
-
         model = GenerativeModel(self.flash_model)
+        prompt = self._build_prompt(posts)
+        response = model.generate_content(
+            prompt,
+            generation_config=GenerationConfig(
+                temperature=0.2,
+                response_mime_type="application/json",
+            ),
+        )
+        parsed = self._parse_json_response((response.text or "").strip())
 
-        prompt = {
-            "task": "Evaluate social posts for mentally stressful tone and summarize neutrally.",
-            "output_format": {
-                "count": "int",
-                "score": "float 0..1",
-                "summary": "string",
-                "source_ids": ["string"],
-            },
-            "notes": "Support Japanese and English posts.",
-            "posts": posts,
-        }
-
-        response = model.generate_content(json.dumps(prompt, ensure_ascii=False))
-        text = (response.text or "").strip()
-        parsed = json.loads(text)
-
+        emotions = parsed.get("emotions") or []
         return {
             "count": int(parsed["count"]),
             "score": float(parsed["score"]),
             "summary": str(parsed["summary"]),
             "source_ids": [str(x) for x in parsed["source_ids"]],
+            "emotions": [str(x) for x in emotions][:5],
         }
+
+    def _build_prompt(self, posts: list[dict]) -> str:
+        payload = {
+            "task": "Estimate dominant emotions from X timeline posts and compute a stress-oriented sentiment score.",
+            "instructions": [
+                "Return JSON only.",
+                "Support Japanese and English posts.",
+                "Score must be 0.0 to 1.0, where 1.0 means highly stressful or emotionally heavy.",
+                "Summary must stay neutral and concise.",
+                "Emotions should be 1 to 5 lowercase labels such as anxiety, anger, sadness, fatigue, relief, joy, calm.",
+                "source_ids must point only to posts that strongly support the estimate.",
+            ],
+            "output_schema": {
+                "count": "int",
+                "score": "float",
+                "summary": "string",
+                "source_ids": ["string"],
+                "emotions": ["string"],
+            },
+            "posts": posts,
+        }
+        return json.dumps(payload, ensure_ascii=False)
+
+    def _parse_json_response(self, text: str) -> dict[str, Any]:
+        if not text:
+            raise RuntimeError("Vertex returned empty content")
+        try:
+            return json.loads(text)
+        except json.JSONDecodeError:
+            if "```" not in text:
+                raise
+            stripped = text.strip()
+            stripped = stripped.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+            return json.loads(stripped)
 
     async def evaluate_or_fallback(self, posts: list[dict]) -> tuple[dict[str, Any], bool]:
         try:

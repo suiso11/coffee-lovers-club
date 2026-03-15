@@ -19,6 +19,8 @@ def test_structured_json_keys_exist():
     assert "score" in result
     assert "summary" in result
     assert "source_ids" in result
+    assert "emotions" in result
+    assert "timeline_mode" in result
 
 
 def test_variable_duration_session():
@@ -26,6 +28,20 @@ def test_variable_duration_session():
     time.sleep(1.1)
     data = client.post("/api/session/end", json={"session_id": start["session_id"]}).json()
     assert data["duration_sec"] >= 1
+
+
+def test_session_end_accepts_timeline_parameters():
+    start = client.post("/api/session/start", json={"start_method": "manual"}).json()
+    data = client.post(
+        "/api/session/end",
+        json={
+            "session_id": start["session_id"],
+            "timeline_mode": "home",
+            "x_username": "coffee_lovers_club",
+            "max_results": 10,
+        },
+    ).json()
+    assert data["result"]["timeline_mode"] == "home"
 
 
 def test_not_saved_without_explicit_save():
