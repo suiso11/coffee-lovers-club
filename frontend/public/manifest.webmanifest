@@ -1,0 +1,9 @@
+{
+  "name": "Quiet Brew Shield",
+  "short_name": "QBS",
+  "display": "standalone",
+  "start_url": "/",
+  "background_color": "#f4efe7",
+  "theme_color": "#1e6b63",
+  "icons": []
+}
