@@ -12,3 +12,5 @@ frontend/.next/
 # Data
 backend/data/app.db
 .env
+frontend/.env.local
+frontend/.env.*.local

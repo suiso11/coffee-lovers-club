@@ -1,16 +1,24 @@
 ﻿from __future__ import annotations
 
+import base64
+import hashlib
+import secrets
 from datetime import datetime, timezone
+from urllib.parse import urlencode
 from uuid import uuid4
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 
 from app.config import load_settings
 from app.schemas import (
     HistoryResponse,
     SaveSessionRequest,
     SaveSessionResponse,
+    XOAuthCallbackRequest,
+    XOAuthCallbackResponse,
+    XOAuthStartResponse,
     SessionEndRequest,
     SessionEndResponse,
     SessionStartRequest,
@@ -18,13 +26,15 @@ from app.schemas import (
 )
 from app.services.analyzer import Analyzer
 from app.services.gemini_client import GeminiClient
-from app.services.x_client import XClient
+from app.services.x_client import XApiError, XClient
 from app.storage.cleanup import run_cleanup
 from app.storage.repository import init_db, list_saved, save_session_rows
 
 settings = load_settings()
 app = FastAPI(title=settings.app_name)
 SESSION_STARTS: dict[str, datetime] = {}
+OAUTH_PKCE_STATES: dict[str, dict[str, str | datetime]] = {}
+OAUTH_TOKEN_STORE: dict[str, dict[str, str | int | datetime]] = {}
 
 app.add_middleware(
     CORSMiddleware,
@@ -85,12 +95,26 @@ def session_start(req: SessionStartRequest) -> SessionStartResponse:
 @app.post("/api/session/end", response_model=SessionEndResponse)
 async def session_end(req: SessionEndRequest) -> SessionEndResponse:
     analyzer = build_analyzer()
-    result = await analyzer.analyze(
-        timeline_mode=req.timeline_mode or settings.x_timeline_mode,
-        x_user_id=req.x_user_id,
-        x_username=req.x_username,
-        max_results=req.max_results or settings.x_max_results,
-    )
+    user_access_token = None
+    if req.oauth_token_id:
+        token_data = OAUTH_TOKEN_STORE.get(req.oauth_token_id)
+        if not token_data:
+            raise HTTPException(status_code=401, detail="ログイン情報の有効期限が切れています。再ログインしてください。")
+        user_access_token = str(token_data.get("access_token") or "")
+        if not user_access_token:
+            raise HTTPException(status_code=401, detail="Xログイン情報が不正です。再ログインしてください。")
+
+    try:
+        result = await analyzer.analyze(
+            timeline_mode=req.timeline_mode or settings.x_timeline_mode,
+            x_user_id=req.x_user_id,
+            x_username=req.x_username,
+            user_access_token=user_access_token,
+            max_results=req.max_results or settings.x_max_results,
+        )
+    except XApiError as e:
+        raise HTTPException(status_code=e.status_code, detail=e.user_message_ja) from e
+
     finished = datetime.now(timezone.utc)
     started = SESSION_STARTS.pop(req.session_id, None)
     duration_sec = int((finished - started).total_seconds()) if started else 0
@@ -119,3 +143,117 @@ def history() -> HistoryResponse:
     run_cleanup()
     rows = list_saved()
     return HistoryResponse(rows=rows)
+
+
+def _generate_code_challenge(code_verifier: str) -> str:
+    digest = hashlib.sha256(code_verifier.encode("utf-8")).digest()
+    return base64.urlsafe_b64encode(digest).decode("utf-8").rstrip("=")
+
+
+@app.get("/api/auth/x/login", response_model=XOAuthStartResponse)
+def x_oauth_login() -> XOAuthStartResponse:
+    if not settings.x_oauth_client_id:
+        raise HTTPException(status_code=500, detail="X OAuth設定が不足しています。")
+
+    state = secrets.token_urlsafe(24)
+    code_verifier = secrets.token_urlsafe(64)
+    OAUTH_PKCE_STATES[state] = {
+        "code_verifier": code_verifier,
+        "created_at": datetime.now(timezone.utc),
+    }
+
+    params = {
+        "response_type": "code",
+        "client_id": settings.x_oauth_client_id,
+        "redirect_uri": settings.x_oauth_redirect_uri,
+        "scope": "tweet.read users.read offline.access",
+        "state": state,
+        "code_challenge": _generate_code_challenge(code_verifier),
+        "code_challenge_method": "S256",
+    }
+    auth_url = f"https://twitter.com/i/oauth2/authorize?{urlencode(params)}"
+    return XOAuthStartResponse(authorization_url=auth_url, state=state)
+
+
+@app.post("/api/auth/x/callback", response_model=XOAuthCallbackResponse)
+async def x_oauth_callback(req: XOAuthCallbackRequest) -> XOAuthCallbackResponse:
+    return await _exchange_oauth_code(req.code, req.state)
+
+
+@app.get("/api/auth/x/callback")
+async def x_oauth_callback_redirect(code: str, state: str):
+    try:
+        result = await _exchange_oauth_code(code, state)
+        query = urlencode(
+            {
+                "oauth": "success",
+                "oauth_token_id": result.oauth_token_id,
+                "x_user_id": result.x_user_id,
+                "x_username": result.x_username,
+            }
+        )
+        redirect_url = f"{settings.frontend_base_url}/oauth/x/callback?{query}"
+    except HTTPException as e:
+        query = urlencode({"oauth": "error", "message": str(e.detail)})
+        redirect_url = f"{settings.frontend_base_url}/oauth/x/callback?{query}"
+    return RedirectResponse(url=redirect_url, status_code=302)
+
+
+async def _exchange_oauth_code(code: str, state: str) -> XOAuthCallbackResponse:
+    if not settings.x_oauth_client_id:
+        raise HTTPException(status_code=500, detail="X OAuth設定が不足しています。")
+
+    state_payload = OAUTH_PKCE_STATES.pop(state, None)
+    if not state_payload:
+        raise HTTPException(status_code=400, detail="state が不正です。")
+
+    code_verifier = str(state_payload.get("code_verifier") or "")
+    data = {
+        "grant_type": "authorization_code",
+        "code": code,
+        "client_id": settings.x_oauth_client_id,
+        "redirect_uri": settings.x_oauth_redirect_uri,
+        "code_verifier": code_verifier,
+    }
+
+    headers = {"Content-Type": "application/x-www-form-urlencoded"}
+    auth = None
+    if settings.x_oauth_client_secret:
+        auth = (settings.x_oauth_client_id, settings.x_oauth_client_secret)
+
+    import httpx
+
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        token_res = await client.post("https://api.x.com/2/oauth2/token", data=data, headers=headers, auth=auth)
+        if token_res.status_code >= 400:
+            raise HTTPException(status_code=401, detail="Xログインに失敗しました。再試行してください。")
+        token_payload = token_res.json()
+        access_token = token_payload.get("access_token")
+        if not access_token:
+            raise HTTPException(status_code=401, detail="Xアクセストークンを取得できませんでした。")
+
+        me_res = await client.get(
+            "https://api.x.com/2/users/me",
+            headers={"Authorization": f"Bearer {access_token}"},
+            params={"user.fields": "id,username"},
+        )
+        if me_res.status_code >= 400:
+            raise HTTPException(status_code=401, detail="ログイン後のユーザー確認に失敗しました。")
+        me_payload = me_res.json().get("data") or {}
+
+    token_id = str(uuid4())
+    OAUTH_TOKEN_STORE[token_id] = {
+        "access_token": str(access_token),
+        "refresh_token": str(token_payload.get("refresh_token") or ""),
+        "expires_in": int(token_payload.get("expires_in") or 0),
+        "x_user_id": str(me_payload.get("id") or ""),
+        "x_username": str(me_payload.get("username") or ""),
+        "created_at": datetime.now(timezone.utc),
+    }
+
+    return XOAuthCallbackResponse(
+        oauth_token_id=token_id,
+        x_user_id=str(me_payload.get("id") or ""),
+        x_username=str(me_payload.get("username") or ""),
+        expires_in=int(token_payload.get("expires_in") or 0),
+    )

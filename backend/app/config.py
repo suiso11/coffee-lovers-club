@@ -14,6 +14,10 @@ class Settings(BaseModel):
     gemini_pro_model: str = "gemini-1.5-pro"
     google_api_key: str | None = None
     use_real_apis: bool = False
+    x_oauth_client_id: str | None = None
+    x_oauth_client_secret: str | None = None
+    x_oauth_redirect_uri: str = "http://127.0.0.1:8000/api/auth/x/callback"
+    frontend_base_url: str = "http://127.0.0.1:3000"
 
 
 def load_settings() -> Settings:
@@ -31,4 +35,11 @@ def load_settings() -> Settings:
         gemini_pro_model=os.getenv("GEMINI_PRO_MODEL", "gemini-1.5-pro"),
         google_api_key=os.getenv("GOOGLE_API_KEY"),
         use_real_apis=os.getenv("USE_REAL_APIS", "false").lower() == "true",
+        x_oauth_client_id=os.getenv("X_OAUTH_CLIENT_ID"),
+        x_oauth_client_secret=os.getenv("X_OAUTH_CLIENT_SECRET"),
+        x_oauth_redirect_uri=os.getenv(
+            "X_OAUTH_REDIRECT_URI",
+            "http://127.0.0.1:8000/api/auth/x/callback",
+        ),
+        frontend_base_url=os.getenv("FRONTEND_BASE_URL", "http://127.0.0.1:3000"),
     )

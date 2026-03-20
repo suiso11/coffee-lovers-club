@@ -31,12 +31,14 @@ class Analyzer:
         timeline_mode: str = "user",
         x_user_id: str | None = None,
         x_username: str | None = None,
+        user_access_token: str | None = None,
         max_results: int = 20,
     ) -> AnalysisResult:
         posts, x_fallback = await self.x_client.fetch_or_fallback(
             timeline_mode=timeline_mode,
             x_user_id=x_user_id,
             x_username=x_username,
+            user_access_token=user_access_token,
             max_results=max_results,
         )
 

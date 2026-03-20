@@ -26,7 +26,11 @@ export default function Page() {
   const [result, setResult] = useState(fallbackResult);
   const [loading, setLoading] = useState(false);
   const [username, setUsername] = useState("");
+  const [timelineMode, setTimelineMode] = useState("user");
+  const [oauthTokenId, setOauthTokenId] = useState("");
+  const [oauthUsername, setOauthUsername] = useState("");
   const [sessionId, setSessionId] = useState("");
+  const [userError, setUserError] = useState("");
   const [debugData, setDebugData] = useState({ beta: 0, acc: 0, error: "" });
   const [resultShownAt, setResultShownAt] = useState(0);
   const [scanStartedAt, setScanStartedAt] = useState(0);
@@ -48,14 +52,64 @@ export default function Page() {
     return data.session_id;
   };
 
+  const parseApiErrorMessage = async (res) => {
+    try {
+      const payload = await res.json();
+      const detail = payload?.detail;
+      if (typeof detail === "string" && detail.trim()) return detail;
+      if (Array.isArray(detail) && detail[0]?.msg) return detail[0].msg;
+    } catch (_) {
+    }
+    return `通信エラー (${res.status}) が発生しました。`;
+  };
+
+  const startXLogin = async () => {
+    setUserError("");
+    const res = await fetch(`${API_BASE_URL}/api/auth/x/login`);
+    if (!res.ok) {
+      const detail = await parseApiErrorMessage(res);
+      throw new Error(detail);
+    }
+    const data = await res.json();
+    if (!data?.authorization_url) {
+      throw new Error("XログインURLの生成に失敗しました。");
+    }
+    window.location.href = data.authorization_url;
+  };
+
+  useEffect(() => {
+    const tokenId = localStorage.getItem("x_oauth_token_id") || "";
+    const xUser = localStorage.getItem("x_oauth_username") || "";
+    const oauthError = localStorage.getItem("x_oauth_error") || "";
+
+    if (tokenId) {
+      setOauthTokenId(tokenId);
+      setOauthUsername(xUser || "");
+      setTimelineMode("home");
+      setUserError("");
+      setDebugData((prev) => ({ ...prev, error: "Xログイン成功" }));
+      return;
+    }
+
+    if (oauthError) {
+      setUserError(oauthError);
+      setDebugData((prev) => ({ ...prev, error: oauthError }));
+      localStorage.removeItem("x_oauth_error");
+    }
+  }, []);
+
   const generateFictitiousNews = async () => {
     setLoading(true);
     setResult(fallbackResult);
+    setUserError("");
 
     try {
       const normalizedUsername = normalizeUsername(username);
-      if (!normalizedUsername) {
-        throw new Error("@username を入力してください");
+      if (timelineMode === "user" && !normalizedUsername) {
+        throw new Error("@username を入力してください。");
+      }
+      if (timelineMode === "home" && !oauthTokenId) {
+        throw new Error("ホームタイムラインにはXログインが必要です。");
       }
 
       const activeSessionId = sessionId || (await startSession());
@@ -63,20 +117,27 @@ export default function Page() {
         setSessionId(activeSessionId);
       }
 
+      const requestBody = {
+        session_id: activeSessionId,
+        timeline_mode: timelineMode,
+        max_results: 20,
+      };
+      if (timelineMode === "user") {
+        requestBody.x_username = normalizedUsername;
+      }
+      if (timelineMode === "home") {
+        requestBody.oauth_token_id = oauthTokenId;
+      }
+
       const endRes = await fetch(`${API_BASE_URL}/api/session/end`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          session_id: activeSessionId,
-          timeline_mode: "user",
-          x_username: normalizedUsername,
-          max_results: 20,
-        }),
+        body: JSON.stringify(requestBody),
       });
 
       if (!endRes.ok) {
-        const detail = await endRes.text();
-        throw new Error(`Session end failed: ${endRes.status} ${detail}`);
+        const detail = await parseApiErrorMessage(endRes);
+        throw new Error(detail);
       }
 
       const payload = await endRes.json();
@@ -92,7 +153,9 @@ export default function Page() {
       setDebugData((p) => ({ ...p, error: "Success: backend analysis completed" }));
     } catch (e) {
       console.error(e);
-      setDebugData((p) => ({ ...p, error: e.message }));
+      const message = e instanceof Error ? e.message : "分析中にエラーが発生しました。";
+      setUserError(message);
+      setDebugData((p) => ({ ...p, error: message }));
       setResult({
         fictitious_news: [
           "締切の定義が『来世でも可』に変更(Fallback)",
@@ -115,17 +178,26 @@ export default function Page() {
       }
     }
     const normalizedUsername = normalizeUsername(username);
-    if (!normalizedUsername) {
+    if (timelineMode === "user" && !normalizedUsername) {
+      setUserError("@username を入力してください。");
       setDebugData((prev) => ({ ...prev, error: "@username を入力してください" }));
+      return;
+    }
+    if (timelineMode === "home" && !oauthTokenId) {
+      setUserError("ホームタイムラインにはXログインが必要です。");
+      setDebugData((prev) => ({ ...prev, error: "Xログインが必要です" }));
       return;
     }
     try {
       const newSessionId = await startSession();
       setSessionId(newSessionId);
+      setUserError("");
       setDebugData((prev) => ({ ...prev, error: "" }));
       setStage(STAGES.READY);
     } catch (e) {
-      setDebugData((prev) => ({ ...prev, error: e.message }));
+      setUserError("セッション開始に失敗しました。時間をおいて再試行してください。");
+      const message = e instanceof Error ? e.message : "session_start_error";
+      setDebugData((prev) => ({ ...prev, error: message }));
     }
   };
 
@@ -193,19 +265,50 @@ export default function Page() {
             <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex-1 flex flex-col items-center justify-center p-6 text-center pointer-events-auto">
               <div className="text-primary mb-8"><span className="material-symbols-outlined text-8xl animate-pulse">coffee</span></div>
               <h1 className="text-4xl font-bold mb-4">珈琲を淹れましょう</h1>
-              <p className="text-slate-500 max-w-xs mb-4">AIがあなたの公開ポストを平和な虚構へと書き換えます。</p>
-              <div className="w-full max-w-sm mb-6">
-                <label className="block text-left text-sm font-semibold mb-2" htmlFor="x-username">X username</label>
-                <input
-                  id="x-username"
-                  type="text"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="@yourname"
-                  className="w-full rounded-xl border border-slate-300 bg-white/90 px-4 py-3 outline-none focus:border-primary"
-                />
+              <p className="text-slate-500 max-w-xs mb-4">AIがタイムラインを平和な虚構へと書き換えます。</p>
+              <div className="w-full max-w-sm mb-4">
+                <p className="text-left text-sm font-semibold mb-2">取得モード</p>
+                <div className="grid grid-cols-2 gap-2 rounded-xl bg-white/80 border border-slate-300 p-2">
+                  <button
+                    onClick={() => setTimelineMode("user")}
+                    className={`rounded-lg px-3 py-2 text-sm font-semibold ${timelineMode === "user" ? "bg-primary text-white" : "bg-transparent text-slate-700"}`}
+                  >
+                    公開ポスト
+                  </button>
+                  <button
+                    onClick={() => setTimelineMode("home")}
+                    className={`rounded-lg px-3 py-2 text-sm font-semibold ${timelineMode === "home" ? "bg-primary text-white" : "bg-transparent text-slate-700"}`}
+                  >
+                    ホーム
+                  </button>
+                </div>
               </div>
+
+              {timelineMode === "user" && (
+                <div className="w-full max-w-sm mb-6">
+                  <label className="block text-left text-sm font-semibold mb-2" htmlFor="x-username">X username</label>
+                  <input
+                    id="x-username"
+                    type="text"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="@yourname"
+                    className="w-full rounded-xl border border-slate-300 bg-white/90 px-4 py-3 outline-none focus:border-primary"
+                  />
+                </div>
+              )}
+
+              {timelineMode === "home" && (
+                <div className="w-full max-w-sm mb-6 flex flex-col gap-3">
+                  <button onClick={startXLogin} className="px-6 py-3 bg-slate-900 text-white rounded-xl font-bold">Xでログイン</button>
+                  <p className="text-sm text-slate-600">
+                    {oauthTokenId ? `ログイン済み: @${oauthUsername || "unknown"}` : "未ログイン"}
+                  </p>
+                </div>
+              )}
+
               <button onClick={startExperience} className="px-12 py-4 bg-primary text-white rounded-full font-bold shadow-xl">開始する</button>
+              {userError && <p className="mt-4 text-sm text-red-600 font-semibold">{userError}</p>}
               <div className="mt-10 text-[10px] opacity-20">{VERSION}</div>
             </motion.div>
           )}
@@ -237,6 +340,7 @@ export default function Page() {
                   ) : (
                     <>
                       <h1 className="text-4xl font-bold text-slate-800 mb-2">AIが現実を浄化しました</h1>
+                      {userError && <p className="mt-3 text-sm text-red-600 font-semibold">{userError}</p>}
                       {stage === STAGES.RESULT && <p onClick={triggerScatter} className="text-primary font-bold animate-bounce mt-4 cursor-pointer pointer-events-auto">振って、この嘘も消し去りましょう</p>}
                     </>
                   )}

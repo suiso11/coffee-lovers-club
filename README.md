@@ -23,6 +23,14 @@ npm install
 npm run dev
 ```
 
+Create local env for frontend API base URL:
+
+```powershell
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000
+```
+
+File: `frontend/.env.local`
+
 Open: http://127.0.0.1:3000
 
 ## Real X + Vertex AI
@@ -39,6 +47,10 @@ X_MAX_RESULTS=20
 VERTEX_PROJECT_ID=your-gcp-project
 VERTEX_LOCATION=us-central1
 GOOGLE_API_KEY=your-google-api-key
+X_OAUTH_CLIENT_ID=your-x-oauth-client-id
+X_OAUTH_CLIENT_SECRET=your-x-oauth-client-secret
+X_OAUTH_REDIRECT_URI=http://127.0.0.1:8000/api/auth/x/callback
+FRONTEND_BASE_URL=http://127.0.0.1:3000
 ```
 
 Vertex AI uses Application Default Credentials. On local development, run:
@@ -56,6 +68,17 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/session/end `
 ```
 
 `/api/session/end` now requires `x_username` or `x_user_id` in the request body.
+
+For home timeline mode, `oauth_token_id` is required.
+
+## Minimal OAuth 2.0 PKCE (in progress)
+- `GET /api/auth/x/login`: returns authorization URL and `state`
+- `POST /api/auth/x/callback`: exchanges `code + state` for token and returns `oauth_token_id`
+- `GET /api/auth/x/callback`: accepts redirect from X and sends user to frontend callback page
+- Use returned `oauth_token_id` in `/api/session/end` with `timeline_mode="home"`
+
+Frontend now has a `ホーム` mode button. Press `Xでログイン` first, then start scanning.
+Frontend callback page: `/oauth/x/callback`
 
 ## Demo mode / fallback
 - Default `.env`: `USE_REAL_APIS=false`

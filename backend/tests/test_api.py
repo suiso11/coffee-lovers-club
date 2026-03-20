@@ -42,12 +42,12 @@ def test_session_end_accepts_timeline_parameters():
         "/api/session/end",
         json={
             "session_id": start["session_id"],
-            "timeline_mode": "home",
+            "timeline_mode": "user",
             "x_username": "coffee_lovers_club",
             "max_results": 10,
         },
     ).json()
-    assert data["result"]["timeline_mode"] == "home"
+    assert data["result"]["timeline_mode"] == "user"
 
 
 def test_not_saved_without_explicit_save():
@@ -81,4 +81,17 @@ def test_expired_rows_deleted_after_30_days_window():
 def test_session_end_rejects_missing_x_identifier():
     start = client.post("/api/session/start", json={"start_method": "manual"}).json()
     res = client.post("/api/session/end", json={"session_id": start["session_id"]})
+    assert res.status_code == 422
+
+
+def test_session_end_home_requires_oauth_token_id():
+    start = client.post("/api/session/start", json={"start_method": "manual"}).json()
+    res = client.post(
+        "/api/session/end",
+        json={
+            "session_id": start["session_id"],
+            "timeline_mode": "home",
+            "x_username": "coffee_lovers_club",
+        },
+    )
     assert res.status_code == 422

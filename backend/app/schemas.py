@@ -29,6 +29,7 @@ class SessionEndRequest(BaseModel):
     timeline_mode: str = Field(default="user", pattern="^(home|user)$")
     x_user_id: str | None = None
     x_username: str | None = None
+    oauth_token_id: str | None = None
     max_results: int = Field(default=20, ge=5, le=100)
 
     @field_validator("x_username")
@@ -51,9 +52,28 @@ class SessionEndRequest(BaseModel):
 
     @model_validator(mode="after")
     def require_user_identifier(self) -> "SessionEndRequest":
-        if not self.x_user_id and not self.x_username:
+        if self.timeline_mode == "home" and not self.oauth_token_id:
+            raise ValueError("oauth_token_id is required when timeline_mode is home")
+        if not self.x_user_id and not self.x_username and not self.oauth_token_id:
             raise ValueError("x_username or x_user_id is required")
         return self
+
+
+class XOAuthStartResponse(BaseModel):
+    authorization_url: str
+    state: str
+
+
+class XOAuthCallbackRequest(BaseModel):
+    code: str
+    state: str
+
+
+class XOAuthCallbackResponse(BaseModel):
+    oauth_token_id: str
+    x_user_id: str
+    x_username: str
+    expires_in: int
 
 
 class SessionEndResponse(BaseModel):
