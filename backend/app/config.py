@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+from pathlib import Path
+from urllib.parse import urlparse
 
 from dotenv import load_dotenv
 from pydantic import BaseModel
@@ -21,6 +22,34 @@ class Settings(BaseModel):
     x_oauth_client_secret: str | None = None
     x_oauth_redirect_uri: str = "http://127.0.0.1:8000/api/auth/x/callback"
     frontend_base_url: str = "http://127.0.0.1:3000"
+    oauth_cookie_name: str = "x_oauth_session"
+    allowed_origins: list[str] = ["http://127.0.0.1:3000"]
+    oauth_cookie_secure: bool = False
+    oauth_cookie_samesite: str = "lax"
+
+
+def _build_allowed_origins(frontend_base_url: str) -> list[str]:
+    parsed = urlparse(frontend_base_url)
+    if not parsed.scheme or not parsed.netloc:
+        return ["http://127.0.0.1:3000"]
+
+    origins = [f"{parsed.scheme}://{parsed.netloc}"]
+    host = parsed.hostname or ""
+    port = f":{parsed.port}" if parsed.port else ""
+
+    if host == "localhost":
+        origins.append(f"{parsed.scheme}://127.0.0.1{port}")
+    elif host == "127.0.0.1":
+        origins.append(f"{parsed.scheme}://localhost{port}")
+
+    return list(dict.fromkeys(origins))
+
+
+def _oauth_cookie_policy(frontend_base_url: str) -> tuple[bool, str]:
+    parsed = urlparse(frontend_base_url)
+    if parsed.scheme == "https":
+        return True, "none"
+    return False, "lax"
 
 
 def load_settings() -> Settings:
@@ -28,6 +57,8 @@ def load_settings() -> Settings:
 
     env_path = Path(__file__).resolve().parents[1] / ".env"
     load_dotenv(env_path)
+    frontend_base_url = os.getenv("FRONTEND_BASE_URL", "http://127.0.0.1:3000")
+    cookie_secure, cookie_samesite = _oauth_cookie_policy(frontend_base_url)
 
     return Settings(
         x_bearer_token=os.getenv("X_BEARER_TOKEN"),
@@ -47,5 +78,9 @@ def load_settings() -> Settings:
             "X_OAUTH_REDIRECT_URI",
             "https://gdgoc-backend-tito66tebq-an.a.run.app/api/auth/x/callback",
         ),
-        frontend_base_url=os.getenv("FRONTEND_BASE_URL", "http://127.0.0.1:3000"),
+        frontend_base_url=frontend_base_url,
+        oauth_cookie_name=os.getenv("OAUTH_COOKIE_NAME", "x_oauth_session"),
+        allowed_origins=_build_allowed_origins(frontend_base_url),
+        oauth_cookie_secure=cookie_secure,
+        oauth_cookie_samesite=cookie_samesite,
     )

@@ -92,7 +92,7 @@ export default function Page() {
   const [loading, setLoading] = useState(false);
   const [username, setUsername] = useState("");
   const [timelineMode, setTimelineMode] = useState("user");
-  const [oauthTokenId, setOauthTokenId] = useState("");
+  const [oauthLoggedIn, setOauthLoggedIn] = useState(false);
   const [oauthUsername, setOauthUsername] = useState("");
   const [sessionId, setSessionId] = useState("");
   const [userError, setUserError] = useState("");
@@ -105,9 +105,49 @@ export default function Page() {
   const normalizeUsername = (value) => value.trim().replace(/^@+/, "");
   const displayedNewsItems = result.news_items.slice(0, visibleNewsCount);
 
+  const syncOauthSession = async ({ successMessage = "", errorMessage = "" } = {}) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/auth/x/session`, {
+        method: "GET",
+        credentials: "include",
+      });
+      if (!res.ok) {
+        throw new Error(`OAuth session fetch failed: ${res.status}`);
+      }
+
+      const payload = await res.json();
+      const loggedIn = Boolean(payload?.logged_in);
+      const xUsername = typeof payload?.x_username === "string" ? payload.x_username : "";
+
+      setOauthLoggedIn(loggedIn);
+      setOauthUsername(loggedIn ? xUsername : "");
+
+      if (loggedIn) {
+        setTimelineMode("home");
+        setUserError("");
+        setDebugData((prev) => ({ ...prev, error: successMessage || "Xログイン済み" }));
+        return;
+      }
+
+      if (errorMessage) {
+        setUserError(errorMessage);
+        setDebugData((prev) => ({ ...prev, error: errorMessage }));
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "oauth_session_error";
+      setOauthLoggedIn(false);
+      setOauthUsername("");
+      if (errorMessage) {
+        setUserError(errorMessage);
+      }
+      setDebugData((prev) => ({ ...prev, error: message }));
+    }
+  };
+
   const startSession = async () => {
     const res = await fetch(`${API_BASE_URL}/api/session/start`, {
       method: "POST",
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ start_method: "manual" }),
     });
@@ -130,24 +170,21 @@ export default function Page() {
   };
 
   useEffect(() => {
-    const tokenId = localStorage.getItem("x_oauth_token_id") || "";
-    const xUser = localStorage.getItem("x_oauth_username") || "";
-    const oauthError = localStorage.getItem("x_oauth_error") || "";
+    const params = new URLSearchParams(window.location.search);
+    const oauth = params.get("oauth");
+    const message = params.get("message") || "";
+    const xUsername = params.get("x_username") || "";
 
-    if (tokenId) {
-      setOauthTokenId(tokenId);
-      setOauthUsername(xUser || "");
-      setTimelineMode("home");
-      setUserError("");
-      setDebugData((prev) => ({ ...prev, error: "Xログイン成功" }));
+    if (oauth) {
+      window.history.replaceState({}, "", "/");
+    }
+
+    if (oauth === "success") {
+      syncOauthSession({ successMessage: xUsername ? `Xログイン済み: @${xUsername}` : "Xログイン済み" });
       return;
     }
 
-    if (oauthError) {
-      setUserError(oauthError);
-      setDebugData((prev) => ({ ...prev, error: oauthError }));
-      localStorage.removeItem("x_oauth_error");
-    }
+    syncOauthSession({ errorMessage: oauth === "error" ? message : "" });
   }, []);
 
   useEffect(() => {
@@ -194,7 +231,7 @@ export default function Page() {
       if (timelineMode === "user" && !normalizedUsername) {
         throw new Error("@username を入力してください。");
       }
-      if (timelineMode === "home" && !oauthTokenId) {
+      if (timelineMode === "home" && !oauthLoggedIn) {
         throw new Error("ホームタイムラインにはXログインが必要です。");
       }
 
@@ -211,12 +248,9 @@ export default function Page() {
       if (timelineMode === "user") {
         requestBody.x_username = normalizedUsername;
       }
-      if (timelineMode === "home") {
-        requestBody.oauth_token_id = oauthTokenId;
-      }
-
       const endRes = await fetch(`${API_BASE_URL}/api/session/end`, {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(requestBody),
       });
@@ -323,6 +357,22 @@ export default function Page() {
     }
   };
 
+  const handleOauthLogout = async () => {
+    try {
+      await fetch(`${API_BASE_URL}/api/auth/x/logout`, {
+        method: "POST",
+        credentials: "include",
+      });
+    } catch (_) {
+    } finally {
+      setOauthLoggedIn(false);
+      setOauthUsername("");
+      setTimelineMode("user");
+      setUserError("");
+      setDebugData((prev) => ({ ...prev, error: "Xログアウト済み" }));
+    }
+  };
+
   const startExperience = async () => {
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
       try {
@@ -337,7 +387,7 @@ export default function Page() {
       setDebugData((prev) => ({ ...prev, error: "@username を入力してください" }));
       return;
     }
-    if (timelineMode === "home" && !oauthTokenId) {
+    if (timelineMode === "home" && !oauthLoggedIn) {
       setUserError("ホームタイムラインにはXログインが必要です。");
       setDebugData((prev) => ({ ...prev, error: "Xログインが必要です" }));
       return;
@@ -464,8 +514,17 @@ export default function Page() {
                     Xでログイン
                   </a>
                   <p className="text-sm text-slate-600">
-                    {oauthTokenId ? `ログイン済み: @${oauthUsername || "unknown"}` : "未ログイン"}
+                    {oauthLoggedIn ? `ログイン済み: @${oauthUsername || "unknown"}` : "未ログイン"}
                   </p>
+                  {oauthLoggedIn && (
+                    <button
+                      type="button"
+                      onClick={handleOauthLogout}
+                      className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700"
+                    >
+                      ログアウト
+                    </button>
+                  )}
                 </div>
               )}
 

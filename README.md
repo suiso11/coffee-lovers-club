@@ -71,15 +71,17 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/session/end `
 
 `/api/session/end` now requires `x_username` or `x_user_id` in the request body.
 
-For home timeline mode, `oauth_token_id` is required.
+For home timeline mode, first sign in with X from the frontend. The backend stores the OAuth session in an `HttpOnly` cookie, so `oauth_token_id` is no longer sent to the frontend.
 
 ## Minimal OAuth 2.0 PKCE (in progress)
 - `GET /api/auth/x/login`: returns authorization URL and `state`
-- `POST /api/auth/x/callback`: exchanges `code + state` for token and returns `oauth_token_id`
-- `GET /api/auth/x/callback`: accepts redirect from X and sends user to frontend callback page
-- Use returned `oauth_token_id` in `/api/session/end` with `timeline_mode="home"`
+- `POST /api/auth/x/callback`: exchanges `code + state` for backend session metadata
+- `GET /api/auth/x/callback`: accepts redirect from X, sets an `HttpOnly` cookie, and sends the user to the frontend callback page
+- `GET /api/auth/x/session`: returns current login status for the frontend
+- `POST /api/auth/x/logout`: clears the backend OAuth session
+- `/api/session/end` with `timeline_mode="home"` now reads the authenticated session from the cookie
 
-OAuth token records are now stored in SQLite (`oauth_tokens` table) and removed after expiry by cleanup.
+OAuth token records are stored server-side in SQLite (`oauth_tokens` table) and removed after expiry by cleanup. Refresh tokens are not persisted.
 
 Frontend now has a `ホーム` mode button. Press `Xでログイン` first, then start scanning.
 Frontend callback page: `/oauth/x/callback`

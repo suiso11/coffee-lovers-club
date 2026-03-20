@@ -9,26 +9,20 @@ function XOAuthCallbackContent() {
 
   useEffect(() => {
     const oauth = searchParams.get("oauth");
-    const oauthTokenId = searchParams.get("oauth_token_id") || "";
     const xUsername = searchParams.get("x_username") || "";
-    const message = searchParams.get("message") || "";
+    const message = searchParams.get("message") || "Xログインに失敗しました。";
 
-    if (oauth === "success" && oauthTokenId) {
-      localStorage.setItem("x_oauth_token_id", oauthTokenId);
-      localStorage.setItem("x_oauth_username", xUsername);
-      localStorage.removeItem("x_oauth_error");
-    } else {
-      localStorage.removeItem("x_oauth_token_id");
-      localStorage.removeItem("x_oauth_username");
-      localStorage.setItem("x_oauth_error", message || "Xログインに失敗しました。");
+    if (oauth === "success") {
+      router.replace(`/?oauth=success&x_username=${encodeURIComponent(xUsername)}`);
+      return;
     }
 
-    router.replace("/");
+    router.replace(`/?oauth=error&message=${encodeURIComponent(message)}`);
   }, [router, searchParams]);
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-[#f8f6f6] text-slate-800">
-      <p className="text-sm font-semibold">Xログイン結果を処理しています...</p>
+      <p className="text-sm font-semibold">Xログイン結果を確認しています..</p>
     </main>
   );
 }
@@ -38,7 +32,7 @@ export default function XOAuthCallbackPage() {
     <Suspense
       fallback={
         <main className="min-h-screen flex items-center justify-center bg-[#f8f6f6] text-slate-800">
-          <p className="text-sm font-semibold">Xログイン結果を処理しています...</p>
+          <p className="text-sm font-semibold">Xログイン結果を確認しています..</p>
         </main>
       }
     >
