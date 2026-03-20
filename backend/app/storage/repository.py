@@ -29,6 +29,19 @@ def init_db() -> None:
             )
             """
         )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS oauth_tokens (
+                token_id TEXT PRIMARY KEY,
+                access_token TEXT NOT NULL,
+                refresh_token TEXT,
+                x_user_id TEXT NOT NULL,
+                x_username TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                expires_at TEXT NOT NULL
+            )
+            """
+        )
         conn.commit()
 
 
@@ -36,8 +49,11 @@ def cleanup_expired(now: datetime | None = None) -> int:
     now = now or datetime.now(timezone.utc)
     with _connect() as conn:
         cur = conn.execute("DELETE FROM saved_sessions WHERE expires_at <= ?", (now.isoformat(),))
+        deleted_sessions = cur.rowcount
+        cur = conn.execute("DELETE FROM oauth_tokens WHERE expires_at <= ?", (now.isoformat(),))
+        deleted_tokens = cur.rowcount
         conn.commit()
-        return cur.rowcount
+        return deleted_sessions + deleted_tokens
 
 
 def save_session_rows(
@@ -80,3 +96,50 @@ def list_saved(limit: int = 50) -> list[dict]:
             (limit,),
         )
         return [dict(x) for x in cur.fetchall()]
+
+
+def save_oauth_token(
+    token_id: str,
+    access_token: str,
+    refresh_token: str,
+    x_user_id: str,
+    x_username: str,
+    expires_in: int,
+    created_at: datetime | None = None,
+) -> None:
+    created_at = created_at or datetime.now(timezone.utc)
+    safe_expires_in = max(int(expires_in or 0), 60)
+    expires_at = created_at + timedelta(seconds=safe_expires_in)
+
+    with _connect() as conn:
+        conn.execute(
+            """
+            INSERT OR REPLACE INTO oauth_tokens (
+                token_id, access_token, refresh_token, x_user_id, x_username, created_at, expires_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                token_id,
+                access_token,
+                refresh_token,
+                x_user_id,
+                x_username,
+                created_at.isoformat(),
+                expires_at.isoformat(),
+            ),
+        )
+        conn.commit()
+
+
+def get_oauth_token(token_id: str) -> dict | None:
+    with _connect() as conn:
+        cur = conn.execute(
+            """
+            SELECT token_id, access_token, refresh_token, x_user_id, x_username, created_at, expires_at
+            FROM oauth_tokens
+            WHERE token_id = ?
+            """,
+            (token_id,),
+        )
+        row = cur.fetchone()
+        return dict(row) if row else None

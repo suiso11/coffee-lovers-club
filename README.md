@@ -77,6 +77,8 @@ For home timeline mode, `oauth_token_id` is required.
 - `GET /api/auth/x/callback`: accepts redirect from X and sends user to frontend callback page
 - Use returned `oauth_token_id` in `/api/session/end` with `timeline_mode="home"`
 
+OAuth token records are now stored in SQLite (`oauth_tokens` table) and removed after expiry by cleanup.
+
 Frontend now has a `ホーム` mode button. Press `Xでログイン` first, then start scanning.
 Frontend callback page: `/oauth/x/callback`
 

@@ -28,13 +28,12 @@ from app.services.analyzer import Analyzer
 from app.services.gemini_client import GeminiClient
 from app.services.x_client import XApiError, XClient
 from app.storage.cleanup import run_cleanup
-from app.storage.repository import init_db, list_saved, save_session_rows
+from app.storage.repository import get_oauth_token, init_db, list_saved, save_oauth_token, save_session_rows
 
 settings = load_settings()
 app = FastAPI(title=settings.app_name)
 SESSION_STARTS: dict[str, datetime] = {}
 OAUTH_PKCE_STATES: dict[str, dict[str, str | datetime]] = {}
-OAUTH_TOKEN_STORE: dict[str, dict[str, str | int | datetime]] = {}
 
 app.add_middleware(
     CORSMiddleware,
@@ -97,7 +96,7 @@ async def session_end(req: SessionEndRequest) -> SessionEndResponse:
     analyzer = build_analyzer()
     user_access_token = None
     if req.oauth_token_id:
-        token_data = OAUTH_TOKEN_STORE.get(req.oauth_token_id)
+        token_data = get_oauth_token(req.oauth_token_id)
         if not token_data:
             raise HTTPException(status_code=401, detail="ログイン情報の有効期限が切れています。再ログインしてください。")
         user_access_token = str(token_data.get("access_token") or "")
@@ -242,18 +241,19 @@ async def _exchange_oauth_code(code: str, state: str) -> XOAuthCallbackResponse:
         me_payload = me_res.json().get("data") or {}
 
     token_id = str(uuid4())
-    OAUTH_TOKEN_STORE[token_id] = {
-        "access_token": str(access_token),
-        "refresh_token": str(token_payload.get("refresh_token") or ""),
-        "expires_in": int(token_payload.get("expires_in") or 0),
-        "x_user_id": str(me_payload.get("id") or ""),
-        "x_username": str(me_payload.get("username") or ""),
-        "created_at": datetime.now(timezone.utc),
-    }
+    expires_in = int(token_payload.get("expires_in") or 0)
+    save_oauth_token(
+        token_id=token_id,
+        access_token=str(access_token),
+        refresh_token=str(token_payload.get("refresh_token") or ""),
+        x_user_id=str(me_payload.get("id") or ""),
+        x_username=str(me_payload.get("username") or ""),
+        expires_in=expires_in,
+    )
 
     return XOAuthCallbackResponse(
         oauth_token_id=token_id,
         x_user_id=str(me_payload.get("id") or ""),
         x_username=str(me_payload.get("username") or ""),
-        expires_in=int(token_payload.get("expires_in") or 0),
+        expires_in=expires_in,
     )

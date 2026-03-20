@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.storage.repository import cleanup_expired, init_db, save_session_rows
+from app.storage.repository import cleanup_expired, get_oauth_token, init_db, save_oauth_token, save_session_rows
 
 
 client = TestClient(app)
@@ -95,3 +95,35 @@ def test_session_end_home_requires_oauth_token_id():
         },
     )
     assert res.status_code == 422
+
+
+def test_oauth_token_persistence_and_lookup():
+    init_db()
+    token_id = "oauth-token-test-1"
+    save_oauth_token(
+        token_id=token_id,
+        access_token="access-token",
+        refresh_token="refresh-token",
+        x_user_id="12345",
+        x_username="coffee_lovers_club",
+        expires_in=3600,
+    )
+    row = get_oauth_token(token_id)
+    assert row is not None
+    assert row["x_user_id"] == "12345"
+    assert row["x_username"] == "coffee_lovers_club"
+
+
+def test_oauth_token_expired_cleanup_deleted():
+    init_db()
+    token_id = "oauth-token-test-expired"
+    save_oauth_token(
+        token_id=token_id,
+        access_token="access-token",
+        refresh_token="refresh-token",
+        x_user_id="12345",
+        x_username="coffee_lovers_club",
+        expires_in=1,
+    )
+    deleted = cleanup_expired(datetime.now(timezone.utc) + timedelta(minutes=10))
+    assert deleted >= 1
