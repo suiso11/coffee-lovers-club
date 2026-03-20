@@ -14,3 +14,8 @@ backend/data/app.db
 .env
 frontend/.env.local
 frontend/.env.*.local
+
+# Logs
+*.log
+backend/backend.log
+frontend/frontend.log
