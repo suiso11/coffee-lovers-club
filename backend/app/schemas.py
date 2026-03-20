@@ -1,5 +1,5 @@
 ﻿from datetime import datetime
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class SessionStartRequest(BaseModel):
@@ -30,6 +30,30 @@ class SessionEndRequest(BaseModel):
     x_user_id: str | None = None
     x_username: str | None = None
     max_results: int = Field(default=20, ge=5, le=100)
+
+    @field_validator("x_username")
+    @classmethod
+    def normalize_username(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        normalized = value.strip().lstrip("@")
+        return normalized or None
+
+    @field_validator("x_user_id")
+    @classmethod
+    def validate_user_id(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        candidate = value.strip()
+        if not candidate.isdigit():
+            raise ValueError("x_user_id must be a numeric X user ID")
+        return candidate
+
+    @model_validator(mode="after")
+    def require_user_identifier(self) -> "SessionEndRequest":
+        if not self.x_user_id and not self.x_username:
+            raise ValueError("x_username or x_user_id is required")
+        return self
 
 
 class SessionEndResponse(BaseModel):

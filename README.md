@@ -31,12 +31,14 @@ Set `backend/.env` from `backend/.env.example` and enable real APIs.
 ```powershell
 USE_REAL_APIS=true
 X_BEARER_TOKEN=...
-X_USER_ID=...
-# or X_USERNAME=...
+# Provide one of these per request from frontend/user input:
+# x_username=@yourname  (recommended)
+# x_user_id=1234567890
 X_TIMELINE_MODE=user
 X_MAX_RESULTS=20
 VERTEX_PROJECT_ID=your-gcp-project
 VERTEX_LOCATION=us-central1
+GOOGLE_API_KEY=your-google-api-key
 ```
 
 Vertex AI uses Application Default Credentials. On local development, run:
@@ -52,6 +54,8 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/session/end `
   -ContentType "application/json" `
   -Body '{"session_id":"YOUR_SESSION_ID","timeline_mode":"user","x_username":"googledevjp","max_results":10}'
 ```
+
+`/api/session/end` now requires `x_username` or `x_user_id` in the request body.
 
 ## Demo mode / fallback
 - Default `.env`: `USE_REAL_APIS=false`

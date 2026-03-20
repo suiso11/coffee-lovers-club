@@ -15,86 +15,90 @@ const STAGES = {
 };
 
 const VERSION = "v1.4.2-sdk-mode";
-const GOOGLE_API_KEY = "AIzaSyCwe7wg6C8At993zDtZnWWobtAsMNlLccc";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000";
 
 const fallbackResult = {
-  fictitious_news: ["（AIからの回答を待っています...）", "（静寂を醸造中...）", "（もう少しお待ちください...）"]
+  fictitious_news: ["（AIからの回答を待っています...）", "（静寂を醸造中...）", "（もう少しお待ちください...）"],
 };
-
-const DUMMY_POSTS = [
-  "もう人間関係とか全部めんどくさい。どっか遠くに行きたいな。",
-  "月曜日から仕事なの、本当に人類のバグだと思う。一生布団の中にいたい。",
-  "Everyone is shouting at each other on my timeline. Can we just be quiet?",
-  "締切が間に合わない...。もうだめだ、全てを投げ出したい気分。",
-  "The train is delayed again. Why does this always happen when I am in a hurry?"
-];
 
 export default function Page() {
   const [stage, setStage] = useState(STAGES.IDLE);
   const [result, setResult] = useState(fallbackResult);
   const [loading, setLoading] = useState(false);
+  const [username, setUsername] = useState("");
+  const [sessionId, setSessionId] = useState("");
   const [debugData, setDebugData] = useState({ beta: 0, acc: 0, error: "" });
-  const [resultShownAt, setResultShownAt] = useState(0); 
-  const [scanStartedAt, setScanStartedAt] = useState(0); 
-  const [elapsed, setElapsed] = useState(0); 
+  const [resultShownAt, setResultShownAt] = useState(0);
+  const [scanStartedAt, setScanStartedAt] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
   const shakeTimeout = useRef(null);
 
-  // ブラウザで直接Gemini SDKをシミュレートする（最も安定したフェッチ）
-  const generateFictitiousNewsDirectly = async () => {
+  const normalizeUsername = (value) => value.trim().replace(/^@+/, "");
+
+  const startSession = async () => {
+    const res = await fetch(`${API_BASE_URL}/api/session/start`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ start_method: "manual" }),
+    });
+    if (!res.ok) {
+      throw new Error(`Session start failed: ${res.status}`);
+    }
+    const data = await res.json();
+    return data.session_id;
+  };
+
+  const generateFictitiousNews = async () => {
     setLoading(true);
     setResult(fallbackResult);
-    
+
     try {
-      // 1. まず「今使えるモデル」をGoogleに直接聞く
-      const listUrl = `https://generativelanguage.googleapis.com/v1/models?key=${GOOGLE_API_KEY}`;
-      const listRes = await fetch(listUrl);
-      const listData = await listRes.json();
-      
-      if (!listRes.ok) throw new Error(`ListModels Error: ${listRes.status}`);
+      const normalizedUsername = normalizeUsername(username);
+      if (!normalizedUsername) {
+        throw new Error("@username を入力してください");
+      }
 
-      // 2. 文章生成 (generateContent) ができるモデルを探す
-      const supportedModel = listData.models.find(m => m.supportedGenerationMethods.includes('generateContent'));
-      if (!supportedModel) throw new Error("No generative model found for this key.");
+      const activeSessionId = sessionId || (await startSession());
+      if (!sessionId) {
+        setSessionId(activeSessionId);
+      }
 
-      const modelName = supportedModel.name; // 例: "models/gemini-1.5-flash"
-      setDebugData(p => ({ ...p, error: `Found: ${modelName}` }));
-
-      // 3. 見つかった本物のモデル名でニュースを生成
-      const genUrl = `https://generativelanguage.googleapis.com/v1/${modelName}:generateContent?key=${GOOGLE_API_KEY}`;
-      const genRes = await fetch(genUrl, {
+      const endRes = await fetch(`${API_BASE_URL}/api/session/end`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: `
-            【任務】SNSの殺伐とした投稿を、虚構新聞風の「平和でシュールな嘘ニュースの見出し」に3つ変換せよ。
-            【投稿】: ${DUMMY_POSTS.join(" / ")}
-            【制約】
-            1. 各見出しは15文字以内。
-            2. 「締切が来世になった」「遅延の原因はリスの誕生会」のような、読んだ瞬間に脱力する平和な嘘。
-            3. ニュース見出しとして完結させること。
-            4. JSON形式 {"news": ["見出し1", "見出し2", "見出し3"]} のみを出力。
-          ` }] }]
-        })
+          session_id: activeSessionId,
+          timeline_mode: "user",
+          x_username: normalizedUsername,
+          max_results: 20,
+        }),
       });
 
-      const genData = await genRes.json();
-      if (!genRes.ok) throw new Error(`Generate Error: ${genRes.status}`);
+      if (!endRes.ok) {
+        const detail = await endRes.text();
+        throw new Error(`Session end failed: ${endRes.status} ${detail}`);
+      }
 
-      const rawText = genData.candidates[0].content.parts[0].text;
-      const jsonMatch = rawText.match(/\{.*\}/s);
-      const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : rawText);
-      
-      setResult({ fictitious_news: parsed.news || parsed.fictitious_news });
-      setDebugData(p => ({ ...p, error: `Success! (${modelName.split('/').pop()})` }));
+      const payload = await endRes.json();
+      const news = payload?.result?.fictitious_news || [];
+      const summary = payload?.result?.summary || "分析が完了しました";
+
+      setResult({
+        fictitious_news:
+          news.length > 0
+            ? news
+            : [summary, "（ニュース生成が空だったため要約を表示しています）", "（再試行すると改善する場合があります）"],
+      });
+      setDebugData((p) => ({ ...p, error: "Success: backend analysis completed" }));
     } catch (e) {
       console.error(e);
-      setDebugData(p => ({ ...p, error: e.message }));
-      setResult({ 
+      setDebugData((p) => ({ ...p, error: e.message }));
+      setResult({
         fictitious_news: [
           "締切の定義が『来世でも可』に変更(Fallback)",
           "電車の遅延理由は『沿線でのリスの誕生会』(Fallback)",
-          "月曜日の廃止が決定。新暦を導入。(Fallback)"
-        ] 
+          "月曜日の廃止が決定。新暦を導入。(Fallback)",
+        ],
       });
     } finally {
       setLoading(false);
@@ -104,9 +108,25 @@ export default function Page() {
 
   const startExperience = async () => {
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      try { await DeviceOrientationEvent.requestPermission(); await DeviceMotionEvent.requestPermission(); } catch (e) { }
+      try {
+        await DeviceOrientationEvent.requestPermission();
+        await DeviceMotionEvent.requestPermission();
+      } catch (e) {
+      }
     }
-    setStage(STAGES.READY);
+    const normalizedUsername = normalizeUsername(username);
+    if (!normalizedUsername) {
+      setDebugData((prev) => ({ ...prev, error: "@username を入力してください" }));
+      return;
+    }
+    try {
+      const newSessionId = await startSession();
+      setSessionId(newSessionId);
+      setDebugData((prev) => ({ ...prev, error: "" }));
+      setStage(STAGES.READY);
+    } catch (e) {
+      setDebugData((prev) => ({ ...prev, error: e.message }));
+    }
   };
 
   useEffect(() => {
@@ -122,7 +142,7 @@ export default function Page() {
       const b = Math.round(e.beta || 0);
       setDebugData(prev => ({ ...prev, beta: b }));
       if (Math.abs(b) > 150 && stage === STAGES.READY) { setStage(STAGES.SCANNING); setScanStartedAt(Date.now()); }
-      if (Math.abs(b) < 30 && stage === STAGES.SCANNING) { setStage(STAGES.RESULT); generateFictitiousNewsDirectly(); }
+      if (Math.abs(b) < 30 && stage === STAGES.SCANNING) { setStage(STAGES.RESULT); generateFictitiousNews(); }
     };
     window.addEventListener("deviceorientation", handleOrientation);
     return () => window.removeEventListener("deviceorientation", handleOrientation);
@@ -152,7 +172,7 @@ export default function Page() {
     if (stage === STAGES.RESULT) triggerScatter();
     else setStage(prev => {
       if (prev === STAGES.READY) { setScanStartedAt(Date.now()); return STAGES.SCANNING; }
-      if (prev === STAGES.SCANNING) { generateFictitiousNewsDirectly(); return STAGES.RESULT; }
+      if (prev === STAGES.SCANNING) { generateFictitiousNews(); return STAGES.RESULT; }
       return prev;
     });
   };
@@ -173,7 +193,18 @@ export default function Page() {
             <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex-1 flex flex-col items-center justify-center p-6 text-center pointer-events-auto">
               <div className="text-primary mb-8"><span className="material-symbols-outlined text-8xl animate-pulse">coffee</span></div>
               <h1 className="text-4xl font-bold mb-4">珈琲を淹れましょう</h1>
-              <p className="text-slate-500 max-w-xs mb-8">AIがタイムラインを平和な虚構へと書き換えます。</p>
+              <p className="text-slate-500 max-w-xs mb-4">AIがあなたの公開ポストを平和な虚構へと書き換えます。</p>
+              <div className="w-full max-w-sm mb-6">
+                <label className="block text-left text-sm font-semibold mb-2" htmlFor="x-username">X username</label>
+                <input
+                  id="x-username"
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="@yourname"
+                  className="w-full rounded-xl border border-slate-300 bg-white/90 px-4 py-3 outline-none focus:border-primary"
+                />
+              </div>
               <button onClick={startExperience} className="px-12 py-4 bg-primary text-white rounded-full font-bold shadow-xl">開始する</button>
               <div className="mt-10 text-[10px] opacity-20">{VERSION}</div>
             </motion.div>

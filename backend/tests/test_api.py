@@ -12,7 +12,10 @@ client = TestClient(app)
 
 def test_structured_json_keys_exist():
     start = client.post("/api/session/start", json={"start_method": "manual"}).json()
-    data = client.post("/api/session/end", json={"session_id": start["session_id"]}).json()
+    data = client.post(
+        "/api/session/end",
+        json={"session_id": start["session_id"], "x_username": "coffee_lovers_club"},
+    ).json()
 
     result = data["result"]
     assert "count" in result
@@ -26,7 +29,10 @@ def test_structured_json_keys_exist():
 def test_variable_duration_session():
     start = client.post("/api/session/start", json={"start_method": "manual"}).json()
     time.sleep(1.1)
-    data = client.post("/api/session/end", json={"session_id": start["session_id"]}).json()
+    data = client.post(
+        "/api/session/end",
+        json={"session_id": start["session_id"], "x_username": "coffee_lovers_club"},
+    ).json()
     assert data["duration_sec"] >= 1
 
 
@@ -49,7 +55,10 @@ def test_not_saved_without_explicit_save():
     before = client.get("/api/history").json()["rows"]
 
     start = client.post("/api/session/start", json={"start_method": "manual"}).json()
-    _ = client.post("/api/session/end", json={"session_id": start["session_id"]}).json()
+    _ = client.post(
+        "/api/session/end",
+        json={"session_id": start["session_id"], "x_username": "coffee_lovers_club"},
+    ).json()
 
     after = client.get("/api/history").json()["rows"]
     assert len(after) == len(before)
@@ -67,3 +76,9 @@ def test_expired_rows_deleted_after_30_days_window():
     )
     deleted = cleanup_expired(datetime.now(timezone.utc))
     assert deleted >= 1
+
+
+def test_session_end_rejects_missing_x_identifier():
+    start = client.post("/api/session/start", json={"start_method": "manual"}).json()
+    res = client.post("/api/session/end", json={"session_id": start["session_id"]})
+    assert res.status_code == 422
