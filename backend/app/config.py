@@ -12,6 +12,7 @@ class Settings(BaseModel):
     vertex_location: str = "us-central1"
     gemini_flash_model: str = "gemini-1.5-flash"
     gemini_pro_model: str = "gemini-1.5-pro"
+    google_api_key: str | None = None
     use_real_apis: bool = False
 
 
@@ -28,5 +29,6 @@ def load_settings() -> Settings:
         vertex_location=os.getenv("VERTEX_LOCATION", "us-central1"),
         gemini_flash_model=os.getenv("GEMINI_FLASH_MODEL", "gemini-1.5-flash"),
         gemini_pro_model=os.getenv("GEMINI_PRO_MODEL", "gemini-1.5-pro"),
+        google_api_key=os.getenv("GOOGLE_API_KEY"),
         use_real_apis=os.getenv("USE_REAL_APIS", "false").lower() == "true",
     )

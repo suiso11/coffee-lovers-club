@@ -49,11 +49,10 @@ def build_analyzer() -> Analyzer:
         default_username=settings.x_username,
     )
     gemini_client = GeminiClient(
-        settings.vertex_project_id,
-        settings.vertex_location,
-        settings.gemini_flash_model,
-        settings.gemini_pro_model,
-        settings.use_real_apis,
+        api_key=settings.google_api_key,
+        flash_model=settings.gemini_flash_model,
+        pro_model=settings.gemini_pro_model,
+        use_real_apis=settings.use_real_apis,
     )
     return Analyzer(x_client=x_client, gemini_client=gemini_client)
 

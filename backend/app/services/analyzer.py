@@ -55,6 +55,7 @@ class Analyzer:
             summary=str(llm_result["summary"]),
             source_ids=[str(x) for x in llm_result["source_ids"]],
             emotions=[str(x) for x in llm_result.get("emotions", [])],
+            fictitious_news=[str(x) for x in llm_result.get("fictitious_news", [])],
             timeline_mode=timeline_mode,
             fallback_used=bool(x_fallback or llm_fallback),
             language_breakdown={

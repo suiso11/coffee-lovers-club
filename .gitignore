@@ -9,3 +9,4 @@ frontend/.next/
 
 # Data
 backend/data/app.db
+.env

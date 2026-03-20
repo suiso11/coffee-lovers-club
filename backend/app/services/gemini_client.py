@@ -9,14 +9,12 @@ from app.fallback_data import FALLBACK_RESULT
 class GeminiClient:
     def __init__(
         self,
-        project_id: str | None,
-        location: str,
+        api_key: str | None,
         flash_model: str,
         pro_model: str,
         use_real_apis: bool,
     ) -> None:
-        self.project_id = project_id
-        self.location = location
+        self.api_key = api_key
         self.flash_model = flash_model
         self.pro_model = pro_model
         self.use_real_apis = use_real_apis
@@ -24,60 +22,63 @@ class GeminiClient:
     async def evaluate_posts(self, posts: list[dict]) -> dict[str, Any]:
         if not self.use_real_apis:
             raise RuntimeError("Real API disabled")
-        if not self.project_id:
-            raise RuntimeError("Vertex project is missing")
+        if not self.api_key:
+            raise RuntimeError("Google API Key is missing")
 
-        from vertexai import init
-        from vertexai.generative_models import GenerationConfig, GenerativeModel
+        import google.generativeai as genai
 
-        init(project=self.project_id, location=self.location)
-        model = GenerativeModel(self.flash_model)
+        genai.configure(api_key=self.api_key)
+        model = genai.GenerativeModel(self.flash_model)
+        
         prompt = self._build_prompt(posts)
+        
+        # Google AI Studio SDK (GenerativeAI) の呼び出し
         response = model.generate_content(
             prompt,
-            generation_config=GenerationConfig(
+            generation_config=genai.types.GenerationConfig(
                 temperature=0.2,
                 response_mime_type="application/json",
             ),
         )
-        parsed = self._parse_json_response((response.text or "").strip())
+        
+        if not response.text:
+            raise RuntimeError("Gemini returned empty content")
+            
+        parsed = self._parse_json_response(response.text.strip())
 
-        emotions = parsed.get("emotions") or []
         fictitious_news = parsed.get("fictitious_news") or []
         return {
-            "count": int(parsed["count"]),
-            "score": float(parsed["score"]),
-            "summary": str(parsed["summary"]),
-            "source_ids": [str(x) for x in parsed["source_ids"]],
-            "emotions": [str(x) for x in emotions][:5],
+            "count": int(parsed.get("count", 0)),
+            "score": float(parsed.get("score", 0.0)),
+            "summary": str(parsed.get("summary", "")),
+            "source_ids": [str(x) for x in parsed.get("source_ids", [])],
+            "emotions": [str(x) for x in parsed.get("emotions", [])][:5],
             "fictitious_news": [str(x) for x in fictitious_news][:3],
         }
 
     def _build_prompt(self, posts: list[dict]) -> str:
         payload = {
-            "task": "Analyze X posts and generate surreal, peaceful 'Fake News' (Kyoko Shimbun style) to neutralize negative energy.",
-            "instructions": [
-                "Return JSON only.",
-                "1. Score (0.0 to 1.0): 1.0 means highly stressful/hostile.",
-                "2. fictitious_news (array of strings): Based on the negative posts, generate 3 surreal news headlines that are benign, peaceful, and plausible but clearly fictional.",
-                "3. Each news should explain a stressful situation with a bizarrely kind or funny reason.",
-                "4. Summary and source_ids stay as standard analysis.",
+            "task": "タイムラインの殺伐とした空気を、平和でシュールな『虚構ニュース』に変換せよ。",
+            "guidelines": [
+                "1. 虚構新聞（Kyoko Shimbun）のような、一見もっともらしいが完全に嘘で、かつ平和なニュースタイトルを3つ生成すること。",
+                "2. 各タイトルは、入力されたポストのネガティブな要素（締切、遅延、怒り、疲れ）を直接のテーマにすること。",
+                "3. 解決策がシュールで優しいこと（例：遅延の原因がリスの誕生会、締切の単位が光年になる等）。",
+                "4. 文体はニュース見出しとして適切で、簡潔かつキャッチーにすること。",
+                "5. 現実の個人や団体を攻撃せず、読んだ人が『そんなわけないだろ（笑）』と脱力する内容にすること。",
+                "6. JSON形式のみを返し、余計な説明は一切不要。"
             ],
             "output_schema": {
-                "count": "int",
-                "score": "float",
-                "summary": "string",
-                "source_ids": ["string"],
-                "emotions": ["string"],
-                "fictitious_news": ["string"],
+                "count": "int (分析した投稿数)",
+                "score": "float (0.0〜1.0、高いほど殺伐としている)",
+                "summary": "string (現実のタイムラインの簡潔な要約)",
+                "source_ids": ["string (元になったポストのID)"],
+                "fictitious_news": ["string (生成した虚構ニュースのタイトル3つ)"]
             },
             "posts": posts,
         }
         return json.dumps(payload, ensure_ascii=False)
 
     def _parse_json_response(self, text: str) -> dict[str, Any]:
-        if not text:
-            raise RuntimeError("Vertex returned empty content")
         try:
             return json.loads(text)
         except json.JSONDecodeError:
@@ -88,8 +89,14 @@ class GeminiClient:
             return json.loads(stripped)
 
     async def evaluate_or_fallback(self, posts: list[dict]) -> tuple[dict[str, Any], bool]:
+        if not self.use_real_apis:
+            print("Gemini: USE_REAL_APIS is false, using fallback.")
+            return FALLBACK_RESULT.copy(), True
         try:
+            print(f"Gemini: Calling real API with {len(posts)} posts...")
             result = await self.evaluate_posts(posts)
+            print("Gemini: Successfully generated fictitious news.")
             return result, False
-        except Exception:
+        except Exception as e:
+            print(f"Gemini API Error: {type(e).__name__}: {e}")
             return FALLBACK_RESULT.copy(), True
