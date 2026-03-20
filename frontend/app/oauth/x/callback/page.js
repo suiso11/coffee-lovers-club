@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-export default function XOAuthCallbackPage() {
+function XOAuthCallbackContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -30,5 +30,19 @@ export default function XOAuthCallbackPage() {
     <main className="min-h-screen flex items-center justify-center bg-[#f8f6f6] text-slate-800">
       <p className="text-sm font-semibold">Xログイン結果を処理しています...</p>
     </main>
+  );
+}
+
+export default function XOAuthCallbackPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen flex items-center justify-center bg-[#f8f6f6] text-slate-800">
+          <p className="text-sm font-semibold">Xログイン結果を処理しています...</p>
+        </main>
+      }
+    >
+      <XOAuthCallbackContent />
+    </Suspense>
   );
 }
