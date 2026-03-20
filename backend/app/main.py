@@ -45,8 +45,6 @@ def build_analyzer() -> Analyzer:
     x_client = XClient(
         settings.x_bearer_token,
         settings.use_real_apis,
-        default_user_id=settings.x_user_id,
-        default_username=settings.x_username,
     )
     gemini_client = GeminiClient(
         api_key=settings.google_api_key,
@@ -89,8 +87,8 @@ async def session_end(req: SessionEndRequest) -> SessionEndResponse:
     analyzer = build_analyzer()
     result = await analyzer.analyze(
         timeline_mode=req.timeline_mode or settings.x_timeline_mode,
-        x_user_id=req.x_user_id or settings.x_user_id,
-        x_username=req.x_username or settings.x_username,
+        x_user_id=req.x_user_id,
+        x_username=req.x_username,
         max_results=req.max_results or settings.x_max_results,
     )
     finished = datetime.now(timezone.utc)
