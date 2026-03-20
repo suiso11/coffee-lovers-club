@@ -7,6 +7,7 @@ from app.fallback_data import FALLBACK_RESULT
 
 _DEFAULT_FLASH_MODEL = "models/gemini-flash-latest"
 _DEFAULT_PRO_MODEL = "models/gemini-pro-latest"
+_TARGET_NEWS_COUNT = 10
 _LEGACY_MODEL_ALIASES = {
     "gemini-1.5-flash": _DEFAULT_FLASH_MODEL,
     "gemini-1.5-pro": _DEFAULT_PRO_MODEL,
@@ -62,15 +63,15 @@ class GeminiClient:
             "summary": str(parsed.get("summary", "")),
             "source_ids": source_ids,
             "emotions": [str(x) for x in parsed.get("emotions", [])][:5],
-            "fictitious_news": fictitious_news[:3],
-            "news_items": news_items[:3],
+            "fictitious_news": fictitious_news[:_TARGET_NEWS_COUNT],
+            "news_items": news_items[:_TARGET_NEWS_COUNT],
         }
 
     def _build_prompt(self, posts: list[dict]) -> str:
         payload = {
             "task": "タイムラインの殺伐とした空気を、平和でシュールな『虚構ニュース』に変換せよ。",
             "guidelines": [
-                "1. 虚構新聞（Kyoko Shimbun）のような、一見もっともらしいが完全に嘘で、かつ平和なニュースタイトルを3つ生成すること。",
+                "1. 虚構新聞（Kyoko Shimbun）のような、一見もっともらしいが完全に嘘で、かつ平和なニュースタイトルを10個生成すること。",
                 "2. 各タイトルは、入力されたポストのネガティブな要素（締切、遅延、怒り、疲れ）を直接のテーマにすること。",
                 "3. 解決策がシュールで優しいこと（例：遅延の原因がリスの誕生会、締切の単位が光年になる等）。",
                 "4. 文体はニュース見出しとして適切で、簡潔かつキャッチーにすること。",
@@ -140,7 +141,7 @@ class GeminiClient:
 
         fallback_headlines = [str(item) for item in (parsed.get("fictitious_news") or []) if str(item).strip()]
         paired_items: list[dict[str, str]] = []
-        for index, headline in enumerate(fallback_headlines[:3]):
+        for index, headline in enumerate(fallback_headlines[:_TARGET_NEWS_COUNT]):
             if not source_ids:
                 break
             source_id = source_ids[min(index, len(source_ids) - 1)]
