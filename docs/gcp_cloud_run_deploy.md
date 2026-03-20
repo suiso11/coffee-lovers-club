@@ -60,7 +60,7 @@ gcloud run deploy gdgoc-backend `
   --region asia-northeast1 `
   --platform managed `
   --allow-unauthenticated `
-  --set-env-vars USE_REAL_APIS=true,VERTEX_LOCATION=us-central1,GEMINI_FLASH_MODEL=gemini-1.5-flash,GEMINI_PRO_MODEL=gemini-1.5-pro,X_OAUTH_REDIRECT_URI=https://BACKEND_URL/api/auth/x/callback,FRONTEND_BASE_URL=https://FRONTEND_URL `
+  --set-env-vars USE_REAL_APIS=true,VERTEX_LOCATION=us-central1,GEMINI_FLASH_MODEL=models/gemini-flash-latest,GEMINI_PRO_MODEL=models/gemini-pro-latest,X_OAUTH_REDIRECT_URI=https://BACKEND_URL/api/auth/x/callback,FRONTEND_BASE_URL=https://FRONTEND_URL `
   --set-secrets X_BEARER_TOKEN=x-bearer-token:latest,GOOGLE_API_KEY=google-api-key:latest,X_OAUTH_CLIENT_ID=x-oauth-client-id:latest,X_OAUTH_CLIENT_SECRET=x-oauth-client-secret:latest
 ```
 

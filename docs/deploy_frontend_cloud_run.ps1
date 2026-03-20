@@ -8,7 +8,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$image = "$Region-docker.pkg.dev/$ProjectId/$Repo/$Service:latest"
+$image = "$Region-docker.pkg.dev/$ProjectId/$Repo/$($Service):latest"
 
 Write-Host "Building frontend image: $image"
 gcloud builds submit --tag $image ./frontend

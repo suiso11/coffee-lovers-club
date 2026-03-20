@@ -15,19 +15,44 @@ const STAGES = {
 };
 
 const VERSION = "v1.4.2-sdk-mode";
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  (typeof window !== "undefined"
-    ? `${window.location.protocol}//${window.location.hostname}:8000`
-    : "http://127.0.0.1:8000");
+const resolveApiBaseUrl = () => {
+  if (process.env.NEXT_PUBLIC_API_BASE_URL) {
+    return process.env.NEXT_PUBLIC_API_BASE_URL;
+  }
+
+  if (typeof window === "undefined") {
+    return "http://127.0.0.1:8000";
+  }
+
+  const { protocol, hostname } = window.location;
+  if (hostname === "localhost" || hostname === "127.0.0.1") {
+    return `${protocol}//${hostname}:8000`;
+  }
+
+  if (hostname.startsWith("gdgoc-frontend-")) {
+    return `${protocol}//${hostname.replace("gdgoc-frontend-", "gdgoc-backend-")}`;
+  }
+
+  return `${protocol}//${hostname}:8000`;
+};
+
+const API_BASE_URL = resolveApiBaseUrl();
+const X_LOGIN_URL = `${API_BASE_URL}/api/auth/x/login?redirect=true`;
 
 const fallbackResult = {
   fictitious_news: ["（AIからの回答を待っています...）", "（静寂を醸造中...）", "（もう少しお待ちください...）"],
 };
 
+const initialAnalysisMeta = {
+  fallbackUsed: false,
+  summary: "",
+  sourceCount: 0,
+};
+
 export default function Page() {
   const [stage, setStage] = useState(STAGES.IDLE);
   const [result, setResult] = useState(fallbackResult);
+  const [analysisMeta, setAnalysisMeta] = useState(initialAnalysisMeta);
   const [loading, setLoading] = useState(false);
   const [username, setUsername] = useState("");
   const [timelineMode, setTimelineMode] = useState("user");
@@ -67,26 +92,6 @@ export default function Page() {
     return `通信エラー (${res.status}) が発生しました。`;
   };
 
-  const startXLogin = async () => {
-    try {
-      setUserError("");
-      const res = await fetch(`${API_BASE_URL}/api/auth/x/login`);
-      if (!res.ok) {
-        const detail = await parseApiErrorMessage(res);
-        setUserError(detail);
-        return;
-      }
-      const data = await res.json();
-      if (!data?.authorization_url) {
-        setUserError("XログインURLの生成に失敗しました。");
-        return;
-      }
-      window.location.href = data.authorization_url;
-    } catch (_) {
-      setUserError("バックエンドに接続できません。API URL とサーバー起動状態を確認してください。");
-    }
-  };
-
   useEffect(() => {
     const tokenId = localStorage.getItem("x_oauth_token_id") || "";
     const xUser = localStorage.getItem("x_oauth_username") || "";
@@ -111,6 +116,7 @@ export default function Page() {
   const generateFictitiousNews = async () => {
     setLoading(true);
     setResult(fallbackResult);
+    setAnalysisMeta(initialAnalysisMeta);
     setUserError("");
 
     try {
@@ -151,8 +157,20 @@ export default function Page() {
       }
 
       const payload = await endRes.json();
-      const news = payload?.result?.fictitious_news || [];
-      const summary = payload?.result?.summary || "分析が完了しました";
+      const apiResult = payload?.result || {};
+      const news = Array.isArray(apiResult.fictitious_news) ? apiResult.fictitious_news : [];
+      const summary =
+        typeof apiResult.summary === "string" && apiResult.summary.trim()
+          ? apiResult.summary
+          : "分析が完了しました";
+      const sourceIds = Array.isArray(apiResult.source_ids) ? apiResult.source_ids : [];
+      const fallbackUsed = Boolean(apiResult.fallback_used);
+
+      setAnalysisMeta({
+        fallbackUsed,
+        summary,
+        sourceCount: sourceIds.length,
+      });
 
       setResult({
         fictitious_news:
@@ -166,6 +184,11 @@ export default function Page() {
       const message = e instanceof Error ? e.message : "分析中にエラーが発生しました。";
       setUserError(message);
       setDebugData((p) => ({ ...p, error: message }));
+      setAnalysisMeta({
+        fallbackUsed: true,
+        summary: "バックエンド処理に失敗したため固定文を表示しています。",
+        sourceCount: 0,
+      });
       setResult({
         fictitious_news: [
           "締切の定義が『来世でも可』に変更(Fallback)",
@@ -280,12 +303,14 @@ export default function Page() {
                 <p className="text-left text-sm font-semibold mb-2">取得モード</p>
                 <div className="grid grid-cols-2 gap-2 rounded-xl bg-white/80 border border-slate-300 p-2">
                   <button
+                    type="button"
                     onClick={() => setTimelineMode("user")}
                     className={`rounded-lg px-3 py-2 text-sm font-semibold ${timelineMode === "user" ? "bg-primary text-white" : "bg-transparent text-slate-700"}`}
                   >
                     公開ポスト
                   </button>
                   <button
+                    type="button"
                     onClick={() => setTimelineMode("home")}
                     className={`rounded-lg px-3 py-2 text-sm font-semibold ${timelineMode === "home" ? "bg-primary text-white" : "bg-transparent text-slate-700"}`}
                   >
@@ -310,14 +335,20 @@ export default function Page() {
 
               {timelineMode === "home" && (
                 <div className="w-full max-w-sm mb-6 flex flex-col gap-3">
-                  <button onClick={startXLogin} className="px-6 py-3 bg-slate-900 text-white rounded-xl font-bold">Xでログイン</button>
+                  <a
+                    href={X_LOGIN_URL}
+                    onClick={() => setUserError("")}
+                    className="relative z-20 block w-full rounded-xl bg-slate-900 px-6 py-3 text-center font-bold text-white pointer-events-auto"
+                  >
+                    Xでログイン
+                  </a>
                   <p className="text-sm text-slate-600">
                     {oauthTokenId ? `ログイン済み: @${oauthUsername || "unknown"}` : "未ログイン"}
                   </p>
                 </div>
               )}
 
-              <button onClick={startExperience} className="px-12 py-4 bg-primary text-white rounded-full font-bold shadow-xl">開始する</button>
+              <button type="button" onClick={startExperience} className="px-12 py-4 bg-primary text-white rounded-full font-bold shadow-xl">開始する</button>
               {userError && <p className="mt-4 text-sm text-red-600 font-semibold">{userError}</p>}
               <div className="mt-10 text-[10px] opacity-20">{VERSION}</div>
             </motion.div>
@@ -351,6 +382,24 @@ export default function Page() {
                     <>
                       <h1 className="text-4xl font-bold text-slate-800 mb-2">AIが現実を浄化しました</h1>
                       {userError && <p className="mt-3 text-sm text-red-600 font-semibold">{userError}</p>}
+                      {!userError && analysisMeta.summary && (
+                        <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-600">
+                          {analysisMeta.summary}
+                        </p>
+                      )}
+                      {!userError && (
+                        <p
+                          className={`mx-auto mt-4 inline-flex rounded-full px-4 py-2 text-xs font-semibold ${
+                            analysisMeta.fallbackUsed
+                              ? "bg-amber-100 text-amber-900"
+                              : "bg-emerald-100 text-emerald-900"
+                          }`}
+                        >
+                          {analysisMeta.fallbackUsed
+                            ? "固定のフォールバック文を表示しています"
+                            : `${analysisMeta.sourceCount}件の収集結果から生成しました`}
+                        </p>
+                      )}
                       {stage === STAGES.RESULT && <p onClick={triggerScatter} className="text-primary font-bold animate-bounce mt-4 cursor-pointer pointer-events-auto">振って、この嘘も消し去りましょう</p>}
                     </>
                   )}

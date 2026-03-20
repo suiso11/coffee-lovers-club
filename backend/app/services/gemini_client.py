@@ -5,6 +5,13 @@ from typing import Any
 
 from app.fallback_data import FALLBACK_RESULT
 
+_DEFAULT_FLASH_MODEL = "models/gemini-flash-latest"
+_DEFAULT_PRO_MODEL = "models/gemini-pro-latest"
+_LEGACY_MODEL_ALIASES = {
+    "gemini-1.5-flash": _DEFAULT_FLASH_MODEL,
+    "gemini-1.5-pro": _DEFAULT_PRO_MODEL,
+}
+
 
 class GeminiClient:
     def __init__(
@@ -15,8 +22,8 @@ class GeminiClient:
         use_real_apis: bool,
     ) -> None:
         self.api_key = api_key
-        self.flash_model = flash_model
-        self.pro_model = pro_model
+        self.flash_model = self._normalize_model_name(flash_model, default=_DEFAULT_FLASH_MODEL)
+        self.pro_model = self._normalize_model_name(pro_model, default=_DEFAULT_PRO_MODEL)
         self.use_real_apis = use_real_apis
 
     async def evaluate_posts(self, posts: list[dict]) -> dict[str, Any]:
@@ -77,6 +84,16 @@ class GeminiClient:
             "posts": posts,
         }
         return json.dumps(payload, ensure_ascii=False)
+
+    def _normalize_model_name(self, value: str | None, default: str) -> str:
+        candidate = (value or "").strip()
+        if not candidate:
+            return default
+
+        candidate = _LEGACY_MODEL_ALIASES.get(candidate, candidate)
+        if candidate.startswith("models/"):
+            return candidate
+        return f"models/{candidate}"
 
     def _parse_json_response(self, text: str) -> dict[str, Any]:
         try:
