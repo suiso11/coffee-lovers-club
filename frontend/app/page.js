@@ -15,7 +15,11 @@ const STAGES = {
 };
 
 const VERSION = "v1.4.2-sdk-mode";
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000";
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  (typeof window !== "undefined"
+    ? `${window.location.protocol}//${window.location.hostname}:8000`
+    : "http://127.0.0.1:8000");
 
 const fallbackResult = {
   fictitious_news: ["（AIからの回答を待っています...）", "（静寂を醸造中...）", "（もう少しお待ちください...）"],
@@ -64,17 +68,23 @@ export default function Page() {
   };
 
   const startXLogin = async () => {
-    setUserError("");
-    const res = await fetch(`${API_BASE_URL}/api/auth/x/login`);
-    if (!res.ok) {
-      const detail = await parseApiErrorMessage(res);
-      throw new Error(detail);
+    try {
+      setUserError("");
+      const res = await fetch(`${API_BASE_URL}/api/auth/x/login`);
+      if (!res.ok) {
+        const detail = await parseApiErrorMessage(res);
+        setUserError(detail);
+        return;
+      }
+      const data = await res.json();
+      if (!data?.authorization_url) {
+        setUserError("XログインURLの生成に失敗しました。");
+        return;
+      }
+      window.location.href = data.authorization_url;
+    } catch (_) {
+      setUserError("バックエンドに接続できません。API URL とサーバー起動状態を確認してください。");
     }
-    const data = await res.json();
-    if (!data?.authorization_url) {
-      throw new Error("XログインURLの生成に失敗しました。");
-    }
-    window.location.href = data.authorization_url;
   };
 
   useEffect(() => {
