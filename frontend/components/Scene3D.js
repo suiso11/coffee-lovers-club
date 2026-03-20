@@ -25,13 +25,17 @@ export default function Scene3D({ data, isFleeing, shakeIntensity }) {
   }, [data])
 
   return (
-    <div className="fixed inset-0 z-0 bg-[#0a0503] pointer-events-none">
+    <div className="fixed inset-0 z-0 bg-[#f8f6f6] pointer-events-none">
       <Suspense fallback={null}>
         <Canvas shadows>
           <PerspectiveCamera makeDefault position={[0, 0, 10]} />
           <ambientLight intensity={1.5} />
-          <pointLight position={[10, 10, 10]} intensity={3} color="#d44211" />
-          <Stars radius={100} depth={50} count={2000} factor={4} saturation={0} fade speed={1} />
+          {/* 明るい環境に合わせた暖色の光 */}
+          <pointLight position={[10, 10, 10]} intensity={2} color="#d44211" />
+          <pointLight position={[-10, -10, -10]} intensity={1} color="#ffffff" />
+          
+          {/* 白背景に合わせて星を少し淡く、または粒子のように */}
+          <Stars radius={100} depth={50} count={1000} factor={4} saturation={0} fade speed={0.5} />
           
           <Physics gravity={[0, -9.8, 0]}>
             <RigidBody type="fixed" position={[0, -5, 0]}>
