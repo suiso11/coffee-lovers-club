@@ -231,13 +231,29 @@ async def _exchange_oauth_code(code: str, state: str) -> XOAuthCallbackResponse:
         if not access_token:
             raise HTTPException(status_code=401, detail="Xアクセストークンを取得できませんでした。")
 
+        scope_raw = str(token_payload.get("scope") or "")
+        scopes = set(scope_raw.split())
+        if "users.read" not in scopes:
+            raise HTTPException(
+                status_code=401,
+                detail="X OAuth の users.read スコープが不足しています。Developer Portal の OAuth 設定を確認してください。",
+            )
+
         me_res = await client.get(
             "https://api.x.com/2/users/me",
             headers={"Authorization": f"Bearer {access_token}"},
             params={"user.fields": "id,username"},
         )
         if me_res.status_code >= 400:
-            raise HTTPException(status_code=401, detail="ログイン後のユーザー確認に失敗しました。")
+            try:
+                payload = me_res.json()
+                detail = payload.get("detail") or payload.get("title") or str(payload)
+            except Exception:
+                detail = me_res.text[:300] or "unknown_error"
+            raise HTTPException(
+                status_code=401,
+                detail=f"ログイン後のユーザー確認に失敗しました。X API: {detail}",
+            )
         me_payload = me_res.json().get("data") or {}
 
     token_id = str(uuid4())

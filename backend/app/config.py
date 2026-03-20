@@ -1,4 +1,7 @@
-﻿from pydantic import BaseModel
+﻿from pathlib import Path
+
+from dotenv import load_dotenv
+from pydantic import BaseModel
 
 
 class Settings(BaseModel):
@@ -22,6 +25,9 @@ class Settings(BaseModel):
 
 def load_settings() -> Settings:
     import os
+
+    env_path = Path(__file__).resolve().parents[1] / ".env"
+    load_dotenv(env_path)
 
     return Settings(
         x_bearer_token=os.getenv("X_BEARER_TOKEN"),
