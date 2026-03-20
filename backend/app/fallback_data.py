@@ -27,5 +27,10 @@ FALLBACK_RESULT = {
     "summary": "Several posts include hostile tone and anxiety-amplifying framing.",
     "source_ids": ["1900000000000000001", "1900000000000000002", "1900000000000000004"],
     "emotions": ["anxiety", "anger", "fatigue"],
+    "fictitious_news": [
+        "締切の定義が「来世でも可」に変更。世界的な安堵広がる。",
+        "電車の遅延理由は「沿線でのリスの誕生会」。乗客も拍手で祝福。",
+        "月曜日の廃止が決定。日曜日の次が直接火曜日になる新暦を導入。"
+    ],
     "timeline_mode": "user",
 }

@@ -43,24 +43,25 @@ class GeminiClient:
         parsed = self._parse_json_response((response.text or "").strip())
 
         emotions = parsed.get("emotions") or []
+        fictitious_news = parsed.get("fictitious_news") or []
         return {
             "count": int(parsed["count"]),
             "score": float(parsed["score"]),
             "summary": str(parsed["summary"]),
             "source_ids": [str(x) for x in parsed["source_ids"]],
             "emotions": [str(x) for x in emotions][:5],
+            "fictitious_news": [str(x) for x in fictitious_news][:3],
         }
 
     def _build_prompt(self, posts: list[dict]) -> str:
         payload = {
-            "task": "Estimate dominant emotions from X timeline posts and compute a stress-oriented sentiment score.",
+            "task": "Analyze X posts and generate surreal, peaceful 'Fake News' (Kyoko Shimbun style) to neutralize negative energy.",
             "instructions": [
                 "Return JSON only.",
-                "Support Japanese and English posts.",
-                "Score must be 0.0 to 1.0, where 1.0 means highly stressful or emotionally heavy.",
-                "Summary must stay neutral and concise.",
-                "Emotions should be 1 to 5 lowercase labels such as anxiety, anger, sadness, fatigue, relief, joy, calm.",
-                "source_ids must point only to posts that strongly support the estimate.",
+                "1. Score (0.0 to 1.0): 1.0 means highly stressful/hostile.",
+                "2. fictitious_news (array of strings): Based on the negative posts, generate 3 surreal news headlines that are benign, peaceful, and plausible but clearly fictional.",
+                "3. Each news should explain a stressful situation with a bizarrely kind or funny reason.",
+                "4. Summary and source_ids stay as standard analysis.",
             ],
             "output_schema": {
                 "count": "int",
@@ -68,6 +69,7 @@ class GeminiClient:
                 "summary": "string",
                 "source_ids": ["string"],
                 "emotions": ["string"],
+                "fictitious_news": ["string"],
             },
             "posts": posts,
         }
