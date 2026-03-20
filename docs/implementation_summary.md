@@ -96,12 +96,24 @@
 - デフォルト運用: `USE_REAL_APIS=false`（デモ継続性優先）
 - Gemini Flash + Pro 併用方針は、MVPでは単一クライアント抽象で簡略実装
 
-## 9. 主要ファイル
-- `backend/app/main.py`
-- `backend/app/services/analyzer.py`
-- `backend/app/services/x_client.py`
-- `backend/app/services/gemini_client.py`
-- `backend/app/storage/repository.py`
-- `backend/tests/test_api.py`
-- `frontend/app/page.js`
-- `docs/verification_report.md`
+## 10. 虚構ニュース & 3D ビジュアライゼーション (最新アップデート)
+今回、従来の「ちくちく分析」をさらに一歩進め、ユーザーの心の平穏を最大化するためのUXアップデートを実施。
+
+### 虚構ニュースUX (Plausible Fictitious News)
+- **コンセプト**: SNSのネガティブな毒素をAIが抽出し、平和でシュールな「嘘のニュース（虚構新聞スタイル）」に変換。
+- **実例**: 「締切が来世になった」「電車の遅延理由はリスの誕生会」など。
+- **目的**: 殺伐とした現実をユーモアで包み込み、Xを開く意欲を削ぐことで精神的な平穏を守る。
+
+### 3D ビジュアライゼーション
+- **NoiseObject**: 画面奥で蠢く赤いトゲトゲした球体。SNSのノイズを物理演算オブジェクトとして可視化。
+- **浄化体験**: スマホを振る（Shake）ことで、手前のニュースカードと奥のノイズ球体が同時に画面外へ吹き飛ぶ爽快なアニメーションを実装。
+
+### デザイン & センサー
+- **ライトモード統一**: 珈琲の清潔感に合わせた「白基調（#f8f6f6）」のクリーンなデザイン。
+- **カウントアップタイマー**: スマホを裏返している間の抽出時間を計測。
+- **実機対策**: センサーがない環境や不安定なブラウザでも、タップやクリックで全フロー（スキャン〜浄化）を確認できるデバッグ機能を統合。
+
+## 11. 主要ファイル (追加)
+- `frontend/components/Scene3D.js` (3Dシーン管理)
+- `frontend/components/NoiseObject.js` (ノイズオブジェクト物理演算)
+- `frontend/app/page.js` (虚構ニュースロジック & 状態遷移)
