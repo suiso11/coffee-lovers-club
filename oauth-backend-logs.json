@@ -1,0 +1,3744 @@
+﻿[
+  {
+    "insertId": "69bd841d0006a5f6e6823e73",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-20T17:30:05.442467377Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:55098 - \"GET /api/auth/x/login HTTP/1.1\" 200 OK",
+    "timestamp": "2026-03-20T17:30:05.435702Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.003310850s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2405:1204:5191:eb00:824:3366:e395:d819",
+      "requestMethod": "GET",
+      "requestSize": "277",
+      "requestUrl": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/auth/x/login",
+      "responseSize": "531",
+      "serverIp": "2600:1900:4241:200::",
+      "status": 200,
+      "userAgent": "Python-urllib/3.12"
+    },
+    "insertId": "69bd841d0006a82dabc3f48c",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-03-20T17:30:05.444648300Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "476fa5eec2b63d49",
+    "timestamp": "2026-03-20T17:30:05.427464Z",
+    "trace": "projects/igneous-effort-426003-q1/traces/ac9f217a3e49b601793216a559eb4f53",
+    "traceSampled": true
+  },
+  {
+    "insertId": "69bd841a000755575279d241",
+    "labels": {
+      "instanceId": "00da6cd2c43162c23dcfb55d0d313e0e98e5dd38afac8c555f4c7ffcbe60ff0f4dc2e75e9d35c5eb1526ca43a291f3ff0f2bc8d5ef2e419a2aba7a2a9d3f357f04b4cfe3cf66e917d795d2f5bb26b274bb79ff"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:30:02.716808036Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Finished server process [1]",
+    "timestamp": "2026-03-20T17:30:02.480599Z"
+  },
+  {
+    "insertId": "69bd841a0007542a686ecb59",
+    "labels": {
+      "instanceId": "00da6cd2c43162c23dcfb55d0d313e0e98e5dd38afac8c555f4c7ffcbe60ff0f4dc2e75e9d35c5eb1526ca43a291f3ff0f2bc8d5ef2e419a2aba7a2a9d3f357f04b4cfe3cf66e917d795d2f5bb26b274bb79ff"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:30:02.716808036Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Application shutdown complete.",
+    "timestamp": "2026-03-20T17:30:02.480298Z"
+  },
+  {
+    "insertId": "69bd841a0007518f7dd909f5",
+    "labels": {
+      "instanceId": "00da6cd2c43162c23dcfb55d0d313e0e98e5dd38afac8c555f4c7ffcbe60ff0f4dc2e75e9d35c5eb1526ca43a291f3ff0f2bc8d5ef2e419a2aba7a2a9d3f357f04b4cfe3cf66e917d795d2f5bb26b274bb79ff"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:30:02.716808036Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Waiting for application shutdown.",
+    "timestamp": "2026-03-20T17:30:02.479631Z"
+  },
+  {
+    "insertId": "69bd841a0005c55e0e6dd724",
+    "labels": {
+      "instanceId": "00da6cd2c43162c23dcfb55d0d313e0e98e5dd38afac8c555f4c7ffcbe60ff0f4dc2e75e9d35c5eb1526ca43a291f3ff0f2bc8d5ef2e419a2aba7a2a9d3f357f04b4cfe3cf66e917d795d2f5bb26b274bb79ff"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:30:02.381573593Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Shutting down",
+    "timestamp": "2026-03-20T17:30:02.378206Z"
+  },
+  {
+    "insertId": "69bd84080002bb09e61c0845",
+    "labels": {
+      "instanceId": "00da6cd2c4b4a414a498c162aeeefc5fc19b4e1a9b1f366727b7222080872dad33688d0c3b78fe7705635f7f991497885dd5c9793975c51d6d54089e556c182e3c8d1140a10234ac5186cdb930cd5b"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:29:44.413990890Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Finished server process [1]",
+    "timestamp": "2026-03-20T17:29:44.178953Z"
+  },
+  {
+    "insertId": "69bd84080002ba8eb0b3d2dc",
+    "labels": {
+      "instanceId": "00da6cd2c4b4a414a498c162aeeefc5fc19b4e1a9b1f366727b7222080872dad33688d0c3b78fe7705635f7f991497885dd5c9793975c51d6d54089e556c182e3c8d1140a10234ac5186cdb930cd5b"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:29:44.413990890Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Application shutdown complete.",
+    "timestamp": "2026-03-20T17:29:44.178830Z"
+  },
+  {
+    "insertId": "69bd84080002b9fcfacf84a7",
+    "labels": {
+      "instanceId": "00da6cd2c4b4a414a498c162aeeefc5fc19b4e1a9b1f366727b7222080872dad33688d0c3b78fe7705635f7f991497885dd5c9793975c51d6d54089e556c182e3c8d1140a10234ac5186cdb930cd5b"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:29:44.413990890Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Waiting for application shutdown.",
+    "timestamp": "2026-03-20T17:29:44.178684Z"
+  },
+  {
+    "insertId": "69bd840800012dafd3cfec69",
+    "labels": {
+      "instanceId": "00da6cd2c4b4a414a498c162aeeefc5fc19b4e1a9b1f366727b7222080872dad33688d0c3b78fe7705635f7f991497885dd5c9793975c51d6d54089e556c182e3c8d1140a10234ac5186cdb930cd5b"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:29:44.082144404Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Shutting down",
+    "timestamp": "2026-03-20T17:29:44.077231Z"
+  },
+  {
+    "insertId": "69bd83e30000aa56e2cb5cb6",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:29:07.281075759Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Finished server process [1]",
+    "timestamp": "2026-03-20T17:29:07.043606Z"
+  },
+  {
+    "insertId": "69bd83e30000a9e328ab6a78",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:29:07.281075759Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Application shutdown complete.",
+    "timestamp": "2026-03-20T17:29:07.043491Z"
+  },
+  {
+    "insertId": "69bd83e30000a914106fd572",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:29:07.281075759Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Waiting for application shutdown.",
+    "timestamp": "2026-03-20T17:29:07.043284Z"
+  },
+  {
+    "insertId": "69bd83e2000e5e79ae14841c",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:29:06.947737733Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Shutting down",
+    "timestamp": "2026-03-20T17:29:06.941689Z"
+  },
+  {
+    "insertId": "69bd8347000d914c1292c49c",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-20T17:26:32.034079500Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:22692 - \"GET /api/auth/x/login?redirect=true HTTP/1.1\" 302 Found",
+    "timestamp": "2026-03-20T17:26:31.889164Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.002101190s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2405:1204:5191:eb00:824:3366:e395:d819",
+      "requestMethod": "GET",
+      "requestSize": "291",
+      "requestUrl": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/auth/x/login?redirect=true",
+      "responseSize": "442",
+      "serverIp": "2600:1901:81d5:200::",
+      "status": 302,
+      "userAgent": "Python-urllib/3.12"
+    },
+    "insertId": "69bd8347000d9306a20e9b78",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-03-20T17:26:32.035574623Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "110e6a1b6673ce40",
+    "timestamp": "2026-03-20T17:26:31.885728Z",
+    "trace": "projects/igneous-effort-426003-q1/traces/0b7f0d2a9a7a6b362b3872f9c088853b",
+    "traceSampled": true
+  },
+  {
+    "insertId": "69bd8336000b88b56d2e9375",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-20T17:26:15.050435750Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:21074 - \"GET /api/health HTTP/1.1\" 200 OK",
+    "timestamp": "2026-03-20T17:26:14.755893Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.001785470s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2405:1204:5191:eb00:824:3366:e395:d819",
+      "requestMethod": "GET",
+      "requestSize": "272",
+      "requestUrl": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/health",
+      "responseSize": "111",
+      "serverIp": "2600:1901:81d5:200::",
+      "status": 200,
+      "userAgent": "Python-urllib/3.12"
+    },
+    "insertId": "69bd8336000b89d69a19e49f",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-03-20T17:26:15.048833902Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "2013e427600c69cf",
+    "timestamp": "2026-03-20T17:26:14.752802Z",
+    "trace": "projects/igneous-effort-426003-q1/traces/d2defed5319eeb527b9af410fddbe8c3"
+  },
+  {
+    "insertId": "69bd8336000ad9bf683d5c86",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-20T17:26:14.717029763Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:21060 - \"GET /api/auth/x/login HTTP/1.1\" 200 OK",
+    "timestamp": "2026-03-20T17:26:14.711103Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.011039043s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2405:1204:5191:eb00:824:3366:e395:d819",
+      "requestMethod": "GET",
+      "requestSize": "277",
+      "requestUrl": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/auth/x/login",
+      "responseSize": "531",
+      "serverIp": "2600:1901:81d5:200::",
+      "status": 200,
+      "userAgent": "Python-urllib/3.12"
+    },
+    "insertId": "69bd8336000adc7bcfdae2c3",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-03-20T17:26:14.715976814Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "7f28b5a31c496a5d",
+    "timestamp": "2026-03-20T17:26:14.693684Z",
+    "trace": "projects/igneous-effort-426003-q1/traces/1d2c3ed387c0ecd65df945fc74ccd724",
+    "traceSampled": true
+  },
+  {
+    "insertId": "69bd832c0002795668359479",
+    "labels": {
+      "instanceId": "00da6cd2c4da889baa04c5d4390cf1401a3334fb60be0c5504e86c8eb866e07cb6cb29e45c0f96df1f7e0a20fb375724dd44bf1293e49b12d9661afc20240c8e241cf504a9e8c82aa8a908e8017934bdb842"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-20T17:26:04.438772210Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Default STARTUP TCP probe succeeded after 1 attempt for container \"gdgoc-backend-1\" on port 8080.",
+    "timestamp": "2026-03-20T17:26:04.162134Z"
+  },
+  {
+    "insertId": "69bd832c00023442a4460f11",
+    "labels": {
+      "instanceId": "00da6cd2c4da889baa04c5d4390cf1401a3334fb60be0c5504e86c8eb866e07cb6cb29e45c0f96df1f7e0a20fb375724dd44bf1293e49b12d9661afc20240c8e241cf504a9e8c82aa8a908e8017934bdb842"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:26:04.468102794Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)",
+    "timestamp": "2026-03-20T17:26:04.144450Z"
+  },
+  {
+    "insertId": "69bd832c00021052e11786ea",
+    "labels": {
+      "instanceId": "00da6cd2c4da889baa04c5d4390cf1401a3334fb60be0c5504e86c8eb866e07cb6cb29e45c0f96df1f7e0a20fb375724dd44bf1293e49b12d9661afc20240c8e241cf504a9e8c82aa8a908e8017934bdb842"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:26:04.468102794Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Application startup complete.",
+    "timestamp": "2026-03-20T17:26:04.135250Z"
+  },
+  {
+    "insertId": "69bd832c000201d292287678",
+    "labels": {
+      "instanceId": "00da6cd2c4da889baa04c5d4390cf1401a3334fb60be0c5504e86c8eb866e07cb6cb29e45c0f96df1f7e0a20fb375724dd44bf1293e49b12d9661afc20240c8e241cf504a9e8c82aa8a908e8017934bdb842"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:26:04.133612519Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Waiting for application startup.",
+    "timestamp": "2026-03-20T17:26:04.131538Z"
+  },
+  {
+    "insertId": "69bd832c000201a685839a6d",
+    "labels": {
+      "instanceId": "00da6cd2c4da889baa04c5d4390cf1401a3334fb60be0c5504e86c8eb866e07cb6cb29e45c0f96df1f7e0a20fb375724dd44bf1293e49b12d9661afc20240c8e241cf504a9e8c82aa8a908e8017934bdb842"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:26:04.133612519Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Started server process [1]",
+    "timestamp": "2026-03-20T17:26:04.131494Z"
+  },
+  {
+    "insertId": "1e10q3dc6nm",
+    "logName": "projects/igneous-effort-426003-q1/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "/Services.ReplaceService",
+      "resourceName": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+      "response": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.Service",
+        "apiVersion": "serving.knative.dev/v1",
+        "kind": "Service",
+        "metadata": {
+          "annotations": {
+            "run.googleapis.com/client-name": "gcloud",
+            "run.googleapis.com/client-version": "561.0.0",
+            "run.googleapis.com/ingress": "all",
+            "run.googleapis.com/ingress-status": "all",
+            "run.googleapis.com/maxScale": "20",
+            "run.googleapis.com/operation-id": "1d8ddbf2-c668-4eae-9525-a10a3e0f581e",
+            "run.googleapis.com/urls": "[\"https://gdgoc-backend-784133699756.asia-northeast1.run.app\",\"https://gdgoc-backend-tito66tebq-an.a.run.app\"]",
+            "serving.knative.dev/creator": "harukapenguin98@gmail.com",
+            "serving.knative.dev/lastModifier": "harukapenguin98@gmail.com"
+          },
+          "creationTimestamp": "2026-03-20T16:38:45.122745Z",
+          "generation": 4,
+          "labels": {
+            "cloud.googleapis.com/location": "asia-northeast1"
+          },
+          "name": "gdgoc-backend",
+          "namespace": "784133699756",
+          "resourceVersion": "AAZNd/qeTD8",
+          "selfLink": "/apis/serving.knative.dev/v1/namespaces/784133699756/services/gdgoc-backend",
+          "uid": "fe62b9ec-4f2a-433e-a76f-53d214401071"
+        },
+        "spec": {
+          "template": {
+            "metadata": {
+              "annotations": {
+                "autoscaling.knative.dev/maxScale": "20",
+                "run.googleapis.com/client-name": "gcloud",
+                "run.googleapis.com/client-version": "561.0.0",
+                "run.googleapis.com/startup-cpu-boost": "true"
+              },
+              "labels": {
+                "run.googleapis.com/startupProbeType": "Default"
+              },
+              "name": "gdgoc-backend-trimv3"
+            },
+            "spec": {
+              "containerConcurrency": 80,
+              "containers": [
+                {
+                  "env": [
+                    {
+                      "name": "USE_REAL_APIS",
+                      "value": "true"
+                    },
+                    {
+                      "name": "VERTEX_LOCATION",
+                      "value": "us-central1"
+                    },
+                    {
+                      "name": "GEMINI_FLASH_MODEL",
+                      "value": "gemini-1.5-flash"
+                    },
+                    {
+                      "name": "GEMINI_PRO_MODEL",
+                      "value": "gemini-1.5-pro"
+                    },
+                    {
+                      "name": "FRONTEND_BASE_URL",
+                      "value": "https://gdgoc-frontend-tito66tebq-an.a.run.app"
+                    },
+                    {
+                      "name": "X_OAUTH_REDIRECT_URI",
+                      "value": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/auth/x/callback"
+                    },
+                    {
+                      "name": "X_BEARER_TOKEN",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "x-bearer-token"
+                        }
+                      }
+                    },
+                    {
+                      "name": "GOOGLE_API_KEY",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "google-api-key"
+                        }
+                      }
+                    },
+                    {
+                      "name": "X_OAUTH_CLIENT_ID",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "x-oauth-client-id"
+                        }
+                      }
+                    },
+                    {
+                      "name": "X_OAUTH_CLIENT_SECRET",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "x-oauth-client-secret"
+                        }
+                      }
+                    }
+                  ],
+                  "image": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend:latest",
+                  "ports": [
+                    {
+                      "containerPort": 8080,
+                      "name": "http1"
+                    }
+                  ],
+                  "resources": {
+                    "limits": {
+                      "cpu": "1000m",
+                      "memory": "512Mi"
+                    }
+                  },
+                  "startupProbe": {
+                    "failureThreshold": 1,
+                    "periodSeconds": 240,
+                    "tcpSocket": {
+                      "port": 8080
+                    },
+                    "timeoutSeconds": 240
+                  }
+                }
+              ],
+              "serviceAccountName": "784133699756-compute@developer.gserviceaccount.com",
+              "timeoutSeconds": 300
+            }
+          },
+          "traffic": [
+            {
+              "latestRevision": true,
+              "percent": 100
+            }
+          ]
+        },
+        "status": {
+          "address": {
+            "url": "https://gdgoc-backend-tito66tebq-an.a.run.app"
+          },
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-03-20T17:26:01.389119Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:25:52.322327Z",
+              "status": "True",
+              "type": "ConfigurationsReady"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:26:01.350669Z",
+              "status": "True",
+              "type": "RoutesReady"
+            }
+          ],
+          "latestCreatedRevisionName": "gdgoc-backend-trimv3",
+          "latestReadyRevisionName": "gdgoc-backend-trimv3",
+          "observedGeneration": 4,
+          "traffic": [
+            {
+              "latestRevision": true,
+              "percent": 100,
+              "revisionName": "gdgoc-backend-trimv3"
+            }
+          ],
+          "url": "https://gdgoc-backend-tito66tebq-an.a.run.app"
+        }
+      },
+      "serviceName": "run.googleapis.com",
+      "status": {
+        "message": "Ready condition status changed to True for Service gdgoc-backend."
+      }
+    },
+    "receiveTimestamp": "2026-03-20T17:26:01.446445663Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-03-20T17:26:01.403374Z"
+  },
+  {
+    "insertId": "69bd8328000bbf451068c760",
+    "labels": {
+      "instanceId": "00da6cd2c4da889baa04c5d4390cf1401a3334fb60be0c5504e86c8eb866e07cb6cb29e45c0f96df1f7e0a20fb375724dd44bf1293e49b12d9661afc20240c8e241cf504a9e8c82aa8a908e8017934bdb842",
+      "scaling_reason": "AUTOSCALING"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-20T17:26:00.778138651Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, etc.) or no existing capacity for current traffic.",
+    "timestamp": "2026-03-20T17:26:00.769861Z"
+  },
+  {
+    "insertId": "-2qa2kidrr2w",
+    "logName": "projects/igneous-effort-426003-q1/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "/Services.ReplaceService",
+      "resourceName": "namespaces/igneous-effort-426003-q1/revisions/gdgoc-backend-trimv3",
+      "response": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.Revision",
+        "apiVersion": "serving.knative.dev/v1",
+        "kind": "Revision",
+        "metadata": {
+          "annotations": {
+            "autoscaling.knative.dev/maxScale": "20",
+            "run.googleapis.com/client-name": "gcloud",
+            "run.googleapis.com/client-version": "561.0.0",
+            "run.googleapis.com/operation-id": "1d8ddbf2-c668-4eae-9525-a10a3e0f581e",
+            "run.googleapis.com/startup-cpu-boost": "true",
+            "serving.knative.dev/creator": "harukapenguin98@gmail.com"
+          },
+          "creationTimestamp": "2026-03-20T17:25:51.565226Z",
+          "generation": 1,
+          "labels": {
+            "cloud.googleapis.com/location": "asia-northeast1",
+            "run.googleapis.com/startupProbeType": "Default",
+            "serving.knative.dev/configuration": "gdgoc-backend",
+            "serving.knative.dev/configurationGeneration": "4",
+            "serving.knative.dev/route": "gdgoc-backend",
+            "serving.knative.dev/service": "gdgoc-backend",
+            "serving.knative.dev/serviceUid": "fe62b9ec-4f2a-433e-a76f-53d214401071"
+          },
+          "name": "gdgoc-backend-trimv3",
+          "namespace": "784133699756",
+          "ownerReferences": [
+            {
+              "apiVersion": "serving.knative.dev/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "Configuration",
+              "name": "gdgoc-backend",
+              "uid": "33533bef-e594-41e9-a29d-393ea4ed83e7"
+            }
+          ],
+          "resourceVersion": "AAZNd/p17O0",
+          "selfLink": "/apis/serving.knative.dev/v1/namespaces/784133699756/revisions/gdgoc-backend-trimv3",
+          "uid": "108a07c4-12d3-4961-9aa9-db2360050ed3"
+        },
+        "spec": {
+          "containerConcurrency": 80,
+          "containers": [
+            {
+              "env": [
+                {
+                  "name": "USE_REAL_APIS",
+                  "value": "true"
+                },
+                {
+                  "name": "VERTEX_LOCATION",
+                  "value": "us-central1"
+                },
+                {
+                  "name": "GEMINI_FLASH_MODEL",
+                  "value": "gemini-1.5-flash"
+                },
+                {
+                  "name": "GEMINI_PRO_MODEL",
+                  "value": "gemini-1.5-pro"
+                },
+                {
+                  "name": "FRONTEND_BASE_URL",
+                  "value": "https://gdgoc-frontend-tito66tebq-an.a.run.app"
+                },
+                {
+                  "name": "X_OAUTH_REDIRECT_URI",
+                  "value": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/auth/x/callback"
+                },
+                {
+                  "name": "X_BEARER_TOKEN",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "latest",
+                      "name": "x-bearer-token"
+                    }
+                  }
+                },
+                {
+                  "name": "GOOGLE_API_KEY",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "latest",
+                      "name": "google-api-key"
+                    }
+                  }
+                },
+                {
+                  "name": "X_OAUTH_CLIENT_ID",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "latest",
+                      "name": "x-oauth-client-id"
+                    }
+                  }
+                },
+                {
+                  "name": "X_OAUTH_CLIENT_SECRET",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "latest",
+                      "name": "x-oauth-client-secret"
+                    }
+                  }
+                }
+              ],
+              "image": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend@sha256:3c47a28cf0115a2b1c017f9f79f8335d0440864c5f30dc49ecefe7e118d07de0",
+              "name": "gdgoc-backend-1",
+              "ports": [
+                {
+                  "containerPort": 8080,
+                  "name": "http1"
+                }
+              ],
+              "resources": {
+                "limits": {
+                  "cpu": "1000m",
+                  "memory": "512Mi"
+                }
+              },
+              "startupProbe": {
+                "failureThreshold": 1,
+                "periodSeconds": 240,
+                "tcpSocket": {
+                  "port": 8080
+                },
+                "timeoutSeconds": 240
+              }
+            }
+          ],
+          "serviceAccountName": "784133699756-compute@developer.gserviceaccount.com",
+          "timeoutSeconds": 300
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-03-20T17:25:58.743277Z",
+              "message": "Deploying revision succeeded in 7.18s.",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:25:58.679074Z",
+              "message": "Containers became healthy in 2.85s.",
+              "status": "True",
+              "type": "ContainerHealthy"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:25:52.221154Z",
+              "message": "Container image import completed.",
+              "status": "True",
+              "type": "ContainerReady"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:25:55.094673Z",
+              "message": "Provisioning imported containers completed in 2.87s. Checking container health. This will wait for up to 4m for the configured startup probe, including an initial delay of 0s.",
+              "status": "True",
+              "type": "ResourcesAvailable"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "imageDigest": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend@sha256:3c47a28cf0115a2b1c017f9f79f8335d0440864c5f30dc49ecefe7e118d07de0",
+              "name": "gdgoc-backend-1"
+            }
+          ],
+          "imageDigest": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend@sha256:3c47a28cf0115a2b1c017f9f79f8335d0440864c5f30dc49ecefe7e118d07de0",
+          "logUrl": "https://console.cloud.google.com/logs/viewer?project=igneous-effort-426003-q1&resource=cloud_run_revision/service_name/gdgoc-backend/revision_name/gdgoc-backend-trimv3&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22gdgoc-backend%22%0Aresource.labels.revision_name%3D%22gdgoc-backend-trimv3%22",
+          "observedGeneration": 1
+        }
+      },
+      "serviceName": "run.googleapis.com",
+      "status": {
+        "message": "Ready condition status changed to True for Revision gdgoc-backend-trimv3 with message: Deploying revision succeeded in 7.18s."
+      }
+    },
+    "receiveTimestamp": "2026-03-20T17:25:59.182062646Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-03-20T17:25:58.754887Z"
+  },
+  {
+    "insertId": "69bd8326000a4993165be6da",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-20T17:25:58.885877809Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Default STARTUP TCP probe succeeded after 1 attempt for container \"gdgoc-backend-1\" on port 8080.",
+    "timestamp": "2026-03-20T17:25:58.674195Z"
+  },
+  {
+    "insertId": "69bd8326000a45ea45466d1e",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:25:58.997811950Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)",
+    "timestamp": "2026-03-20T17:25:58.673258Z"
+  },
+  {
+    "insertId": "69bd8326000a218ba0487fa7",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:25:58.997811950Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Application startup complete.",
+    "timestamp": "2026-03-20T17:25:58.663947Z"
+  },
+  {
+    "insertId": "69bd8326000a1537f54f2091",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:25:58.997811950Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Waiting for application startup.",
+    "timestamp": "2026-03-20T17:25:58.660791Z"
+  },
+  {
+    "insertId": "69bd8326000a14f90ded60be",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:25:58.666184035Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Started server process [1]",
+    "timestamp": "2026-03-20T17:25:58.660729Z"
+  },
+  {
+    "insertId": "69bd8323000354d0c7b04be5",
+    "labels": {
+      "instanceId": "00da6cd2c426f3154ad6ae9550674e0c12028136bb1b22e84d674caf43b8958d4d440b3a2eef8ad065c7171e8683d58fd11e16dbc7afc07bfe8754190466bb7c7dd19b92b0e241e2904bd338bf63019d63",
+      "scaling_reason": "DEPLOYMENT_ROLLOUT"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-20T17:25:55.224059994Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimv3",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check.",
+    "timestamp": "2026-03-20T17:25:55.218320Z"
+  },
+  {
+    "insertId": "11qis6ddfuu8",
+    "logName": "projects/igneous-effort-426003-q1/logs/cloudaudit.googleapis.com%2Factivity",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "authenticationInfo": {
+        "oauthInfo": {
+          "oauthClientId": "32555940559.apps.googleusercontent.com"
+        },
+        "principalEmail": "harukapenguin98@gmail.com",
+        "principalSubject": "user:harukapenguin98@gmail.com"
+      },
+      "authorizationInfo": [
+        {
+          "granted": true,
+          "permission": "run.services.update",
+          "permissionType": "ADMIN_WRITE",
+          "resource": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+          "resourceAttributes": {}
+        },
+        {
+          "granted": true,
+          "permission": "run.services.update",
+          "permissionType": "ADMIN_WRITE",
+          "resource": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+          "resourceAttributes": {
+            "name": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+            "service": "run.googleapis.com/",
+            "type": "run.googleapis.com/Service"
+          }
+        }
+      ],
+      "methodName": "google.cloud.run.v1.Services.ReplaceService",
+      "request": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.ReplaceServiceRequest",
+        "name": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+        "service": {
+          "apiVersion": "serving.knative.dev/v1",
+          "kind": "Service",
+          "metadata": {
+            "annotations": {
+              "run.googleapis.com/client-name": "gcloud",
+              "run.googleapis.com/client-version": "561.0.0",
+              "run.googleapis.com/ingress": "all",
+              "run.googleapis.com/ingress-status": "all",
+              "run.googleapis.com/maxScale": "20",
+              "run.googleapis.com/operation-id": "665df77b-b94b-4e92-a9ce-39f2da0e5c37",
+              "run.googleapis.com/urls": "[\"https://gdgoc-backend-784133699756.asia-northeast1.run.app\",\"https://gdgoc-backend-tito66tebq-an.a.run.app\"]",
+              "serving.knative.dev/creator": "harukapenguin98@gmail.com",
+              "serving.knative.dev/lastModifier": "harukapenguin98@gmail.com"
+            },
+            "creationTimestamp": "2026-03-20T16:38:45.122745Z",
+            "generation": 3,
+            "labels": {
+              "cloud.googleapis.com/location": "asia-northeast1"
+            },
+            "name": "gdgoc-backend",
+            "namespace": "784133699756",
+            "resourceVersion": "AAZNd/X8JiI",
+            "selfLink": "/apis/serving.knative.dev/v1/namespaces/784133699756/services/gdgoc-backend",
+            "uid": "fe62b9ec-4f2a-433e-a76f-53d214401071"
+          },
+          "spec": {
+            "template": {
+              "metadata": {
+                "annotations": {
+                  "autoscaling.knative.dev/maxScale": "20",
+                  "run.googleapis.com/client-name": "gcloud",
+                  "run.googleapis.com/client-version": "561.0.0",
+                  "run.googleapis.com/startup-cpu-boost": "true"
+                },
+                "labels": {
+                  "run.googleapis.com/startupProbeType": "Default"
+                },
+                "name": "gdgoc-backend-trimv3"
+              },
+              "spec": {
+                "containerConcurrency": 80,
+                "containers": [
+                  {
+                    "image": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend:latest",
+                    "resources": {
+                      "limits": {
+                        "cpu": "1000m",
+                        "memory": "512Mi"
+                      }
+                    }
+                  }
+                ],
+                "serviceAccountName": "784133699756-compute@developer.gserviceaccount.com",
+                "timeoutSeconds": 300
+              }
+            },
+            "traffic": [
+              {
+                "latestRevision": true,
+                "percent": 100
+              }
+            ]
+          },
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-03-20T17:24:43.653666Z",
+                "status": "True",
+                "type": "Ready"
+              },
+              {
+                "lastTransitionTime": "2026-03-20T17:24:34.898941Z",
+                "status": "True",
+                "type": "ConfigurationsReady"
+              },
+              {
+                "lastTransitionTime": "2026-03-20T17:24:43.620288Z",
+                "status": "True",
+                "type": "RoutesReady"
+              }
+            ],
+            "latestCreatedRevisionName": "gdgoc-backend-trimfix",
+            "latestReadyRevisionName": "gdgoc-backend-trimfix",
+            "observedGeneration": 3,
+            "traffic": [
+              {
+                "latestRevision": true,
+                "percent": 100,
+                "revisionName": "gdgoc-backend-trimfix"
+              }
+            ],
+            "url": "https://gdgoc-backend-tito66tebq-an.a.run.app"
+          }
+        }
+      },
+      "requestMetadata": {
+        "callerIp": "2405:1204:5191:eb00:824:3366:e395:d819",
+        "callerSuppliedUserAgent": "google-cloud-sdk gcloud/561.0.0 command/gcloud.run.deploy invocation-id/94ec581df2da44a9a12ba61f2275289a environment/None environment-version/None client-os/WINDOWS client-os-ver/10.0.26200 client-pltf-arch/x86_64 interactive/False from-script/False python/3.13.8 term/  (Windows NT 10.0.26200),gzip(gfe)",
+        "destinationAttributes": {},
+        "requestAttributes": {
+          "auth": {},
+          "time": "2026-03-20T17:25:51.511236Z"
+        }
+      },
+      "resourceLocation": {
+        "currentLocations": [
+          "asia-northeast1"
+        ]
+      },
+      "resourceName": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+      "serviceName": "run.googleapis.com",
+      "status": {}
+    },
+    "receiveTimestamp": "2026-03-20T17:25:51.945051397Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "NOTICE",
+    "timestamp": "2026-03-20T17:25:50.881806Z"
+  },
+  {
+    "insertId": "69bd82e70000a7f9f1acd405",
+    "labels": {
+      "instanceId": "00da6cd2c43162c23dcfb55d0d313e0e98e5dd38afac8c555f4c7ffcbe60ff0f4dc2e75e9d35c5eb1526ca43a291f3ff0f2bc8d5ef2e419a2aba7a2a9d3f357f04b4cfe3cf66e917d795d2f5bb26b274bb79ff"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-20T17:24:55.049120886Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:1818 - \"GET /api/auth/x/login HTTP/1.1\" 200 OK",
+    "timestamp": "2026-03-20T17:24:55.043001Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.018339830s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2405:1204:5191:eb00:824:3366:e395:d819",
+      "requestMethod": "GET",
+      "requestSize": "302",
+      "requestUrl": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/auth/x/login",
+      "responseSize": "537",
+      "serverIp": "2600:1901:81d5:200::",
+      "status": 200,
+      "userAgent": "Python-urllib/3.12"
+    },
+    "insertId": "69bd82e70000abb2c5f1be36",
+    "labels": {
+      "instanceId": "00da6cd2c43162c23dcfb55d0d313e0e98e5dd38afac8c555f4c7ffcbe60ff0f4dc2e75e9d35c5eb1526ca43a291f3ff0f2bc8d5ef2e419a2aba7a2a9d3f357f04b4cfe3cf66e917d795d2f5bb26b274bb79ff"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-03-20T17:24:55.048343023Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "2f71b68b1b99afb6",
+    "timestamp": "2026-03-20T17:24:55.019661Z",
+    "trace": "projects/igneous-effort-426003-q1/traces/28e070ae6cb2df5c6e9cca9aa61e2956",
+    "traceSampled": true
+  },
+  {
+    "insertId": "69bd82df000ea9759bf71a39",
+    "labels": {
+      "instanceId": "00da6cd2c4b4a414a498c162aeeefc5fc19b4e1a9b1f366727b7222080872dad33688d0c3b78fe7705635f7f991497885dd5c9793975c51d6d54089e556c182e3c8d1140a10234ac5186cdb930cd5b"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-20T17:24:47.977416349Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Default STARTUP TCP probe succeeded after 1 attempt for container \"gdgoc-backend-1\" on port 8080.",
+    "timestamp": "2026-03-20T17:24:47.960885Z"
+  },
+  {
+    "insertId": "69bd82df000ea63ecf433414",
+    "labels": {
+      "instanceId": "00da6cd2c4b4a414a498c162aeeefc5fc19b4e1a9b1f366727b7222080872dad33688d0c3b78fe7705635f7f991497885dd5c9793975c51d6d54089e556c182e3c8d1140a10234ac5186cdb930cd5b"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:24:48.281178375Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)",
+    "timestamp": "2026-03-20T17:24:47.960062Z"
+  },
+  {
+    "insertId": "69bd82df000e69c89de7ab66",
+    "labels": {
+      "instanceId": "00da6cd2c4b4a414a498c162aeeefc5fc19b4e1a9b1f366727b7222080872dad33688d0c3b78fe7705635f7f991497885dd5c9793975c51d6d54089e556c182e3c8d1140a10234ac5186cdb930cd5b"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:24:48.281178375Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Application startup complete.",
+    "timestamp": "2026-03-20T17:24:47.944584Z"
+  },
+  {
+    "insertId": "69bd82df000e5edaf8090ccf",
+    "labels": {
+      "instanceId": "00da6cd2c4b4a414a498c162aeeefc5fc19b4e1a9b1f366727b7222080872dad33688d0c3b78fe7705635f7f991497885dd5c9793975c51d6d54089e556c182e3c8d1140a10234ac5186cdb930cd5b"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:24:48.281178375Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Waiting for application startup.",
+    "timestamp": "2026-03-20T17:24:47.941786Z"
+  },
+  {
+    "insertId": "69bd82df000e5dfdcbed84d4",
+    "labels": {
+      "instanceId": "00da6cd2c4b4a414a498c162aeeefc5fc19b4e1a9b1f366727b7222080872dad33688d0c3b78fe7705635f7f991497885dd5c9793975c51d6d54089e556c182e3c8d1140a10234ac5186cdb930cd5b"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:24:47.948257678Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Started server process [1]",
+    "timestamp": "2026-03-20T17:24:47.941565Z"
+  },
+  {
+    "insertId": "69bd82db000edeea5b2cbb69",
+    "labels": {
+      "instanceId": "00da6cd2c4b4a414a498c162aeeefc5fc19b4e1a9b1f366727b7222080872dad33688d0c3b78fe7705635f7f991497885dd5c9793975c51d6d54089e556c182e3c8d1140a10234ac5186cdb930cd5b",
+      "scaling_reason": "AUTOSCALING"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-20T17:24:43.982713963Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, etc.) or no existing capacity for current traffic.",
+    "timestamp": "2026-03-20T17:24:43.974570Z"
+  },
+  {
+    "insertId": "1e10q3dc6fo",
+    "logName": "projects/igneous-effort-426003-q1/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "/Services.ReplaceService",
+      "resourceName": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+      "response": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.Service",
+        "apiVersion": "serving.knative.dev/v1",
+        "kind": "Service",
+        "metadata": {
+          "annotations": {
+            "run.googleapis.com/client-name": "gcloud",
+            "run.googleapis.com/client-version": "561.0.0",
+            "run.googleapis.com/ingress": "all",
+            "run.googleapis.com/ingress-status": "all",
+            "run.googleapis.com/maxScale": "20",
+            "run.googleapis.com/operation-id": "665df77b-b94b-4e92-a9ce-39f2da0e5c37",
+            "run.googleapis.com/urls": "[\"https://gdgoc-backend-784133699756.asia-northeast1.run.app\",\"https://gdgoc-backend-tito66tebq-an.a.run.app\"]",
+            "serving.knative.dev/creator": "harukapenguin98@gmail.com",
+            "serving.knative.dev/lastModifier": "harukapenguin98@gmail.com"
+          },
+          "creationTimestamp": "2026-03-20T16:38:45.122745Z",
+          "generation": 3,
+          "labels": {
+            "cloud.googleapis.com/location": "asia-northeast1"
+          },
+          "name": "gdgoc-backend",
+          "namespace": "784133699756",
+          "resourceVersion": "AAZNd/X8JiI",
+          "selfLink": "/apis/serving.knative.dev/v1/namespaces/784133699756/services/gdgoc-backend",
+          "uid": "fe62b9ec-4f2a-433e-a76f-53d214401071"
+        },
+        "spec": {
+          "template": {
+            "metadata": {
+              "annotations": {
+                "autoscaling.knative.dev/maxScale": "20",
+                "run.googleapis.com/client-name": "gcloud",
+                "run.googleapis.com/client-version": "561.0.0",
+                "run.googleapis.com/startup-cpu-boost": "true"
+              },
+              "labels": {
+                "run.googleapis.com/startupProbeType": "Default"
+              },
+              "name": "gdgoc-backend-trimfix"
+            },
+            "spec": {
+              "containerConcurrency": 80,
+              "containers": [
+                {
+                  "env": [
+                    {
+                      "name": "USE_REAL_APIS",
+                      "value": "true"
+                    },
+                    {
+                      "name": "VERTEX_LOCATION",
+                      "value": "us-central1"
+                    },
+                    {
+                      "name": "GEMINI_FLASH_MODEL",
+                      "value": "gemini-1.5-flash"
+                    },
+                    {
+                      "name": "GEMINI_PRO_MODEL",
+                      "value": "gemini-1.5-pro"
+                    },
+                    {
+                      "name": "FRONTEND_BASE_URL",
+                      "value": "https://gdgoc-frontend-tito66tebq-an.a.run.app"
+                    },
+                    {
+                      "name": "X_OAUTH_REDIRECT_URI",
+                      "value": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/auth/x/callback"
+                    },
+                    {
+                      "name": "X_BEARER_TOKEN",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "x-bearer-token"
+                        }
+                      }
+                    },
+                    {
+                      "name": "GOOGLE_API_KEY",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "google-api-key"
+                        }
+                      }
+                    },
+                    {
+                      "name": "X_OAUTH_CLIENT_ID",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "x-oauth-client-id"
+                        }
+                      }
+                    },
+                    {
+                      "name": "X_OAUTH_CLIENT_SECRET",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "x-oauth-client-secret"
+                        }
+                      }
+                    }
+                  ],
+                  "image": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend:latest",
+                  "ports": [
+                    {
+                      "containerPort": 8080,
+                      "name": "http1"
+                    }
+                  ],
+                  "resources": {
+                    "limits": {
+                      "cpu": "1000m",
+                      "memory": "512Mi"
+                    }
+                  },
+                  "startupProbe": {
+                    "failureThreshold": 1,
+                    "periodSeconds": 240,
+                    "tcpSocket": {
+                      "port": 8080
+                    },
+                    "timeoutSeconds": 240
+                  }
+                }
+              ],
+              "serviceAccountName": "784133699756-compute@developer.gserviceaccount.com",
+              "timeoutSeconds": 300
+            }
+          },
+          "traffic": [
+            {
+              "latestRevision": true,
+              "percent": 100
+            }
+          ]
+        },
+        "status": {
+          "address": {
+            "url": "https://gdgoc-backend-tito66tebq-an.a.run.app"
+          },
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-03-20T17:24:43.653666Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:24:34.898941Z",
+              "status": "True",
+              "type": "ConfigurationsReady"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:24:43.620288Z",
+              "status": "True",
+              "type": "RoutesReady"
+            }
+          ],
+          "latestCreatedRevisionName": "gdgoc-backend-trimfix",
+          "latestReadyRevisionName": "gdgoc-backend-trimfix",
+          "observedGeneration": 3,
+          "traffic": [
+            {
+              "latestRevision": true,
+              "percent": 100,
+              "revisionName": "gdgoc-backend-trimfix"
+            }
+          ],
+          "url": "https://gdgoc-backend-tito66tebq-an.a.run.app"
+        }
+      },
+      "serviceName": "run.googleapis.com",
+      "status": {
+        "message": "Ready condition status changed to True for Service gdgoc-backend."
+      }
+    },
+    "receiveTimestamp": "2026-03-20T17:24:44.306850141Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-03-20T17:24:43.668448Z"
+  },
+  {
+    "insertId": "xup8rcdcjfy",
+    "logName": "projects/igneous-effort-426003-q1/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "/Services.ReplaceService",
+      "resourceName": "namespaces/igneous-effort-426003-q1/revisions/gdgoc-backend-trimfix",
+      "response": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.Revision",
+        "apiVersion": "serving.knative.dev/v1",
+        "kind": "Revision",
+        "metadata": {
+          "annotations": {
+            "autoscaling.knative.dev/maxScale": "20",
+            "run.googleapis.com/client-name": "gcloud",
+            "run.googleapis.com/client-version": "561.0.0",
+            "run.googleapis.com/operation-id": "665df77b-b94b-4e92-a9ce-39f2da0e5c37",
+            "run.googleapis.com/startup-cpu-boost": "true",
+            "serving.knative.dev/creator": "harukapenguin98@gmail.com"
+          },
+          "creationTimestamp": "2026-03-20T17:24:34.190190Z",
+          "generation": 1,
+          "labels": {
+            "cloud.googleapis.com/location": "asia-northeast1",
+            "run.googleapis.com/startupProbeType": "Default",
+            "serving.knative.dev/configuration": "gdgoc-backend",
+            "serving.knative.dev/configurationGeneration": "3",
+            "serving.knative.dev/route": "gdgoc-backend",
+            "serving.knative.dev/service": "gdgoc-backend",
+            "serving.knative.dev/serviceUid": "fe62b9ec-4f2a-433e-a76f-53d214401071"
+          },
+          "name": "gdgoc-backend-trimfix",
+          "namespace": "784133699756",
+          "ownerReferences": [
+            {
+              "apiVersion": "serving.knative.dev/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "Configuration",
+              "name": "gdgoc-backend",
+              "uid": "33533bef-e594-41e9-a29d-393ea4ed83e7"
+            }
+          ],
+          "resourceVersion": "AAZNd/XoZcY",
+          "selfLink": "/apis/serving.knative.dev/v1/namespaces/784133699756/revisions/gdgoc-backend-trimfix",
+          "uid": "253f9bb9-124f-4dd2-b30c-73f3bbbd1c55"
+        },
+        "spec": {
+          "containerConcurrency": 80,
+          "containers": [
+            {
+              "env": [
+                {
+                  "name": "USE_REAL_APIS",
+                  "value": "true"
+                },
+                {
+                  "name": "VERTEX_LOCATION",
+                  "value": "us-central1"
+                },
+                {
+                  "name": "GEMINI_FLASH_MODEL",
+                  "value": "gemini-1.5-flash"
+                },
+                {
+                  "name": "GEMINI_PRO_MODEL",
+                  "value": "gemini-1.5-pro"
+                },
+                {
+                  "name": "FRONTEND_BASE_URL",
+                  "value": "https://gdgoc-frontend-tito66tebq-an.a.run.app"
+                },
+                {
+                  "name": "X_OAUTH_REDIRECT_URI",
+                  "value": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/auth/x/callback"
+                },
+                {
+                  "name": "X_BEARER_TOKEN",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "latest",
+                      "name": "x-bearer-token"
+                    }
+                  }
+                },
+                {
+                  "name": "GOOGLE_API_KEY",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "latest",
+                      "name": "google-api-key"
+                    }
+                  }
+                },
+                {
+                  "name": "X_OAUTH_CLIENT_ID",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "latest",
+                      "name": "x-oauth-client-id"
+                    }
+                  }
+                },
+                {
+                  "name": "X_OAUTH_CLIENT_SECRET",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "latest",
+                      "name": "x-oauth-client-secret"
+                    }
+                  }
+                }
+              ],
+              "image": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend@sha256:3c47a28cf0115a2b1c017f9f79f8335d0440864c5f30dc49ecefe7e118d07de0",
+              "name": "gdgoc-backend-1",
+              "ports": [
+                {
+                  "containerPort": 8080,
+                  "name": "http1"
+                }
+              ],
+              "resources": {
+                "limits": {
+                  "cpu": "1000m",
+                  "memory": "512Mi"
+                }
+              },
+              "startupProbe": {
+                "failureThreshold": 1,
+                "periodSeconds": 240,
+                "tcpSocket": {
+                  "port": 8080
+                },
+                "timeoutSeconds": 240
+              }
+            }
+          ],
+          "serviceAccountName": "784133699756-compute@developer.gserviceaccount.com",
+          "timeoutSeconds": 300
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-03-20T17:24:42.359238Z",
+              "message": "Deploying revision succeeded in 8.17s.",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:24:42.314772Z",
+              "message": "Containers became healthy in 3.97s.",
+              "status": "True",
+              "type": "ContainerHealthy"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:24:34.825093Z",
+              "message": "Container image import completed.",
+              "status": "True",
+              "type": "ContainerReady"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:24:37.718841Z",
+              "message": "Provisioning imported containers completed in 2.89s. Checking container health. This will wait for up to 4m for the configured startup probe, including an initial delay of 0s.",
+              "status": "True",
+              "type": "ResourcesAvailable"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "imageDigest": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend@sha256:3c47a28cf0115a2b1c017f9f79f8335d0440864c5f30dc49ecefe7e118d07de0",
+              "name": "gdgoc-backend-1"
+            }
+          ],
+          "imageDigest": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend@sha256:3c47a28cf0115a2b1c017f9f79f8335d0440864c5f30dc49ecefe7e118d07de0",
+          "logUrl": "https://console.cloud.google.com/logs/viewer?project=igneous-effort-426003-q1&resource=cloud_run_revision/service_name/gdgoc-backend/revision_name/gdgoc-backend-trimfix&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22gdgoc-backend%22%0Aresource.labels.revision_name%3D%22gdgoc-backend-trimfix%22",
+          "observedGeneration": 1
+        }
+      },
+      "serviceName": "run.googleapis.com",
+      "status": {
+        "message": "Ready condition status changed to True for Revision gdgoc-backend-trimfix with message: Deploying revision succeeded in 8.17s."
+      }
+    },
+    "receiveTimestamp": "2026-03-20T17:24:42.650702154Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-03-20T17:24:42.368975Z"
+  },
+  {
+    "insertId": "69bd82da0004a3fb9040db0f",
+    "labels": {
+      "instanceId": "00da6cd2c43162c23dcfb55d0d313e0e98e5dd38afac8c555f4c7ffcbe60ff0f4dc2e75e9d35c5eb1526ca43a291f3ff0f2bc8d5ef2e419a2aba7a2a9d3f357f04b4cfe3cf66e917d795d2f5bb26b274bb79ff"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-20T17:24:42.513904443Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Default STARTUP TCP probe succeeded after 1 attempt for container \"gdgoc-backend-1\" on port 8080.",
+    "timestamp": "2026-03-20T17:24:42.304123Z"
+  },
+  {
+    "insertId": "69bd82da00049fcecea4e4db",
+    "labels": {
+      "instanceId": "00da6cd2c43162c23dcfb55d0d313e0e98e5dd38afac8c555f4c7ffcbe60ff0f4dc2e75e9d35c5eb1526ca43a291f3ff0f2bc8d5ef2e419a2aba7a2a9d3f357f04b4cfe3cf66e917d795d2f5bb26b274bb79ff"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:24:42.623545976Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)",
+    "timestamp": "2026-03-20T17:24:42.303054Z"
+  },
+  {
+    "insertId": "69bd82da00046ed54cab23aa",
+    "labels": {
+      "instanceId": "00da6cd2c43162c23dcfb55d0d313e0e98e5dd38afac8c555f4c7ffcbe60ff0f4dc2e75e9d35c5eb1526ca43a291f3ff0f2bc8d5ef2e419a2aba7a2a9d3f357f04b4cfe3cf66e917d795d2f5bb26b274bb79ff"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:24:42.623545976Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Application startup complete.",
+    "timestamp": "2026-03-20T17:24:42.290517Z"
+  },
+  {
+    "insertId": "69bd82da00045a85c8713ca7",
+    "labels": {
+      "instanceId": "00da6cd2c43162c23dcfb55d0d313e0e98e5dd38afac8c555f4c7ffcbe60ff0f4dc2e75e9d35c5eb1526ca43a291f3ff0f2bc8d5ef2e419a2aba7a2a9d3f357f04b4cfe3cf66e917d795d2f5bb26b274bb79ff"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:24:42.623545976Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Waiting for application startup.",
+    "timestamp": "2026-03-20T17:24:42.285317Z"
+  },
+  {
+    "insertId": "69bd82da000459ff0d379fa6",
+    "labels": {
+      "instanceId": "00da6cd2c43162c23dcfb55d0d313e0e98e5dd38afac8c555f4c7ffcbe60ff0f4dc2e75e9d35c5eb1526ca43a291f3ff0f2bc8d5ef2e419a2aba7a2a9d3f357f04b4cfe3cf66e917d795d2f5bb26b274bb79ff"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:24:42.291979434Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Started server process [1]",
+    "timestamp": "2026-03-20T17:24:42.285183Z"
+  },
+  {
+    "insertId": "69bd82d5000ce7bd9b4bfcfd",
+    "labels": {
+      "instanceId": "00da6cd2c43162c23dcfb55d0d313e0e98e5dd38afac8c555f4c7ffcbe60ff0f4dc2e75e9d35c5eb1526ca43a291f3ff0f2bc8d5ef2e419a2aba7a2a9d3f357f04b4cfe3cf66e917d795d2f5bb26b274bb79ff",
+      "scaling_reason": "DEPLOYMENT_ROLLOUT"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-20T17:24:37.849435696Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-trimfix",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check.",
+    "timestamp": "2026-03-20T17:24:37.845757Z"
+  },
+  {
+    "insertId": "1tiy1krdkqg0",
+    "logName": "projects/igneous-effort-426003-q1/logs/cloudaudit.googleapis.com%2Factivity",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "authenticationInfo": {
+        "oauthInfo": {
+          "oauthClientId": "32555940559.apps.googleusercontent.com"
+        },
+        "principalEmail": "harukapenguin98@gmail.com",
+        "principalSubject": "user:harukapenguin98@gmail.com"
+      },
+      "authorizationInfo": [
+        {
+          "granted": true,
+          "permission": "run.services.update",
+          "permissionType": "ADMIN_WRITE",
+          "resource": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+          "resourceAttributes": {}
+        },
+        {
+          "granted": true,
+          "permission": "run.services.update",
+          "permissionType": "ADMIN_WRITE",
+          "resource": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+          "resourceAttributes": {
+            "name": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+            "service": "run.googleapis.com/",
+            "type": "run.googleapis.com/Service"
+          }
+        }
+      ],
+      "methodName": "google.cloud.run.v1.Services.ReplaceService",
+      "request": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.ReplaceServiceRequest",
+        "name": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+        "service": {
+          "apiVersion": "serving.knative.dev/v1",
+          "kind": "Service",
+          "metadata": {
+            "annotations": {
+              "run.googleapis.com/client-name": "gcloud",
+              "run.googleapis.com/client-version": "561.0.0",
+              "run.googleapis.com/ingress": "all",
+              "run.googleapis.com/ingress-status": "all",
+              "run.googleapis.com/maxScale": "20",
+              "run.googleapis.com/operation-id": "ee276b11-5d03-4522-b897-c884a128cdd6",
+              "run.googleapis.com/urls": "[\"https://gdgoc-backend-784133699756.asia-northeast1.run.app\",\"https://gdgoc-backend-tito66tebq-an.a.run.app\"]",
+              "serving.knative.dev/creator": "harukapenguin98@gmail.com",
+              "serving.knative.dev/lastModifier": "harukapenguin98@gmail.com"
+            },
+            "creationTimestamp": "2026-03-20T16:38:45.122745Z",
+            "generation": 2,
+            "labels": {
+              "cloud.googleapis.com/location": "asia-northeast1"
+            },
+            "name": "gdgoc-backend",
+            "namespace": "784133699756",
+            "resourceVersion": "AAZNd8+d6NI",
+            "selfLink": "/apis/serving.knative.dev/v1/namespaces/784133699756/services/gdgoc-backend",
+            "uid": "fe62b9ec-4f2a-433e-a76f-53d214401071"
+          },
+          "spec": {
+            "template": {
+              "metadata": {
+                "annotations": {
+                  "autoscaling.knative.dev/maxScale": "20",
+                  "run.googleapis.com/client-name": "gcloud",
+                  "run.googleapis.com/client-version": "561.0.0",
+                  "run.googleapis.com/startup-cpu-boost": "true"
+                },
+                "labels": {
+                  "run.googleapis.com/startupProbeType": "Default"
+                },
+                "name": "gdgoc-backend-trimfix"
+              },
+              "spec": {
+                "containerConcurrency": 80,
+                "containers": [
+                  {
+                    "image": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend:latest",
+                    "resources": {
+                      "limits": {
+                        "cpu": "1000m",
+                        "memory": "512Mi"
+                      }
+                    }
+                  }
+                ],
+                "serviceAccountName": "784133699756-compute@developer.gserviceaccount.com",
+                "timeoutSeconds": 300
+              }
+            },
+            "traffic": [
+              {
+                "latestRevision": true,
+                "percent": 100
+              }
+            ]
+          },
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-03-20T17:13:59.943378Z",
+                "status": "True",
+                "type": "Ready"
+              },
+              {
+                "lastTransitionTime": "2026-03-20T17:13:51.019152Z",
+                "status": "True",
+                "type": "ConfigurationsReady"
+              },
+              {
+                "lastTransitionTime": "2026-03-20T17:13:59.915775Z",
+                "status": "True",
+                "type": "RoutesReady"
+              }
+            ],
+            "latestCreatedRevisionName": "gdgoc-backend-00002-qbv",
+            "latestReadyRevisionName": "gdgoc-backend-00002-qbv",
+            "observedGeneration": 2,
+            "traffic": [
+              {
+                "latestRevision": true,
+                "percent": 100,
+                "revisionName": "gdgoc-backend-00002-qbv"
+              }
+            ],
+            "url": "https://gdgoc-backend-tito66tebq-an.a.run.app"
+          }
+        }
+      },
+      "requestMetadata": {
+        "callerIp": "2405:1204:5191:eb00:824:3366:e395:d819",
+        "callerSuppliedUserAgent": "google-cloud-sdk gcloud/561.0.0 command/gcloud.run.deploy invocation-id/5130260d7a7a4345afbd242971cf9241 environment/None environment-version/None client-os/WINDOWS client-os-ver/10.0.26200 client-pltf-arch/x86_64 interactive/False from-script/False python/3.13.8 term/  (Windows NT 10.0.26200),gzip(gfe)",
+        "destinationAttributes": {},
+        "requestAttributes": {
+          "auth": {},
+          "time": "2026-03-20T17:24:34.129347Z"
+        }
+      },
+      "resourceLocation": {
+        "currentLocations": [
+          "asia-northeast1"
+        ]
+      },
+      "resourceName": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+      "serviceName": "run.googleapis.com",
+      "status": {}
+    },
+    "receiveTimestamp": "2026-03-20T17:24:34.341817798Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "NOTICE",
+    "timestamp": "2026-03-20T17:24:33.493987Z"
+  },
+  {
+    "insertId": "69bd82b40002e727a58778ab",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-20T17:24:04.199111205Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:12802 - \"GET /robots.txt HTTP/1.1\" 404 Not Found",
+    "timestamp": "2026-03-20T17:24:04.190247Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.001892331s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "104.210.140.140",
+      "requestMethod": "GET",
+      "requestSize": "528",
+      "requestUrl": "https://gdgoc-backend-tito66tebq-an.a.run.app/robots.txt",
+      "responseSize": "122",
+      "serverIp": "34.143.76.2",
+      "status": 404,
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"
+    },
+    "insertId": "69bd82b40002e8d5cc00e930",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-03-20T17:24:04.200781534Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "WARNING",
+    "spanId": "da80f340ed2d8a66",
+    "timestamp": "2026-03-20T17:24:04.187179Z",
+    "trace": "projects/igneous-effort-426003-q1/traces/79f17e7d58b2b9c65a2744234050a5cf"
+  },
+  {
+    "httpRequest": {
+      "latency": "0s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "104.210.140.143",
+      "requestMethod": "GET",
+      "requestSize": "548",
+      "requestUrl": "http://gdgoc-backend-tito66tebq-an.a.run.app/robots.txt",
+      "serverIp": "34.143.76.2",
+      "status": 302,
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"
+    },
+    "insertId": "69bd82b400009474e0eed013",
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-03-20T17:24:04.200781534Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "940a2d0b5686ccd1",
+    "timestamp": "2026-03-20T17:24:04.036704Z",
+    "trace": "projects/igneous-effort-426003-q1/traces/a399e30661fcbb295e97f72a2dbee767"
+  },
+  {
+    "insertId": "69bd82b3000d1f39d6dd9596",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-20T17:24:03.864393153Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:12792 - \"GET /robots.txt HTTP/1.1\" 404 Not Found",
+    "timestamp": "2026-03-20T17:24:03.859961Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.002308340s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "104.210.140.140",
+      "requestMethod": "GET",
+      "requestSize": "529",
+      "requestUrl": "https://gdgoc-backend-tito66tebq-an.a.run.app/robots.txt",
+      "responseSize": "122",
+      "serverIp": "34.143.76.2",
+      "status": 404,
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"
+    },
+    "insertId": "69bd82b3000d21f1c035cd30",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-03-20T17:24:03.864942287Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "WARNING",
+    "spanId": "5359faf6a2416a81",
+    "timestamp": "2026-03-20T17:24:03.857087Z",
+    "trace": "projects/igneous-effort-426003-q1/traces/654c22dd4a75fc345a2744234050aed4",
+    "traceSampled": true
+  },
+  {
+    "insertId": "69bd828f000a84946ead6df5",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-20T17:23:28.025792728Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:46362 - \"GET /api/health HTTP/1.1\" 200 OK",
+    "timestamp": "2026-03-20T17:23:27.689300Z"
+  },
+  {
+    "insertId": "69bd828f000a7d4fefb8bae6",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-20T17:23:27.716976172Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:46350 - \"GET /api/auth/x/login HTTP/1.1\" 200 OK",
+    "timestamp": "2026-03-20T17:23:27.687439Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.002202039s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2405:1204:5191:eb00:824:3366:e395:d819",
+      "requestMethod": "GET",
+      "requestSize": "272",
+      "requestUrl": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/health",
+      "responseSize": "111",
+      "serverIp": "2600:1901:81d5:200::",
+      "status": 200,
+      "userAgent": "Python-urllib/3.12"
+    },
+    "insertId": "69bd828f000a86014d9fb6fc",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-03-20T17:23:28.024776909Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "1823a48c8ff7e017",
+    "timestamp": "2026-03-20T17:23:27.686156Z",
+    "trace": "projects/igneous-effort-426003-q1/traces/8be1549b02852e9a0531023bd84168b7"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.016435989s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2405:1204:5191:eb00:824:3366:e395:d819",
+      "requestMethod": "GET",
+      "requestSize": "278",
+      "requestUrl": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/auth/x/login",
+      "responseSize": "537",
+      "serverIp": "2600:1901:81d5:200::",
+      "status": 200,
+      "userAgent": "Python-urllib/3.12"
+    },
+    "insertId": "69bd828f000a8054190541e9",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-03-20T17:23:27.693273151Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "4e52e0fdcb65cd88",
+    "timestamp": "2026-03-20T17:23:27.666117Z",
+    "trace": "projects/igneous-effort-426003-q1/traces/2480b7aa8e2a7665c07085d2cbb9709b",
+    "traceSampled": true
+  },
+  {
+    "insertId": "lnje0be129vo",
+    "logName": "projects/igneous-effort-426003-q1/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "/Services.ReplaceService",
+      "resourceName": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+      "response": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.Service",
+        "apiVersion": "serving.knative.dev/v1",
+        "kind": "Service",
+        "metadata": {
+          "annotations": {
+            "run.googleapis.com/client-name": "gcloud",
+            "run.googleapis.com/client-version": "561.0.0",
+            "run.googleapis.com/ingress": "all",
+            "run.googleapis.com/ingress-status": "all",
+            "run.googleapis.com/maxScale": "20",
+            "run.googleapis.com/operation-id": "ee276b11-5d03-4522-b897-c884a128cdd6",
+            "run.googleapis.com/urls": "[\"https://gdgoc-backend-784133699756.asia-northeast1.run.app\",\"https://gdgoc-backend-tito66tebq-an.a.run.app\"]",
+            "serving.knative.dev/creator": "harukapenguin98@gmail.com",
+            "serving.knative.dev/lastModifier": "harukapenguin98@gmail.com"
+          },
+          "creationTimestamp": "2026-03-20T16:38:45.122745Z",
+          "generation": 2,
+          "labels": {
+            "cloud.googleapis.com/location": "asia-northeast1"
+          },
+          "name": "gdgoc-backend",
+          "namespace": "784133699756",
+          "resourceVersion": "AAZNd8+d6NI",
+          "selfLink": "/apis/serving.knative.dev/v1/namespaces/784133699756/services/gdgoc-backend",
+          "uid": "fe62b9ec-4f2a-433e-a76f-53d214401071"
+        },
+        "spec": {
+          "template": {
+            "metadata": {
+              "annotations": {
+                "autoscaling.knative.dev/maxScale": "20",
+                "run.googleapis.com/client-name": "gcloud",
+                "run.googleapis.com/client-version": "561.0.0",
+                "run.googleapis.com/startup-cpu-boost": "true"
+              },
+              "labels": {
+                "client.knative.dev/nonce": "khrsybxlki",
+                "run.googleapis.com/startupProbeType": "Default"
+              }
+            },
+            "spec": {
+              "containerConcurrency": 80,
+              "containers": [
+                {
+                  "env": [
+                    {
+                      "name": "USE_REAL_APIS",
+                      "value": "true"
+                    },
+                    {
+                      "name": "VERTEX_LOCATION",
+                      "value": "us-central1"
+                    },
+                    {
+                      "name": "GEMINI_FLASH_MODEL",
+                      "value": "gemini-1.5-flash"
+                    },
+                    {
+                      "name": "GEMINI_PRO_MODEL",
+                      "value": "gemini-1.5-pro"
+                    },
+                    {
+                      "name": "FRONTEND_BASE_URL",
+                      "value": "https://gdgoc-frontend-tito66tebq-an.a.run.app"
+                    },
+                    {
+                      "name": "X_OAUTH_REDIRECT_URI",
+                      "value": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/auth/x/callback"
+                    },
+                    {
+                      "name": "X_BEARER_TOKEN",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "x-bearer-token"
+                        }
+                      }
+                    },
+                    {
+                      "name": "GOOGLE_API_KEY",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "google-api-key"
+                        }
+                      }
+                    },
+                    {
+                      "name": "X_OAUTH_CLIENT_ID",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "x-oauth-client-id"
+                        }
+                      }
+                    },
+                    {
+                      "name": "X_OAUTH_CLIENT_SECRET",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "x-oauth-client-secret"
+                        }
+                      }
+                    }
+                  ],
+                  "image": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend:latest",
+                  "ports": [
+                    {
+                      "containerPort": 8080,
+                      "name": "http1"
+                    }
+                  ],
+                  "resources": {
+                    "limits": {
+                      "cpu": "1000m",
+                      "memory": "512Mi"
+                    }
+                  },
+                  "startupProbe": {
+                    "failureThreshold": 1,
+                    "periodSeconds": 240,
+                    "tcpSocket": {
+                      "port": 8080
+                    },
+                    "timeoutSeconds": 240
+                  }
+                }
+              ],
+              "serviceAccountName": "784133699756-compute@developer.gserviceaccount.com",
+              "timeoutSeconds": 300
+            }
+          },
+          "traffic": [
+            {
+              "latestRevision": true,
+              "percent": 100
+            }
+          ]
+        },
+        "status": {
+          "address": {
+            "url": "https://gdgoc-backend-tito66tebq-an.a.run.app"
+          },
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-03-20T17:13:59.943378Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:13:51.019152Z",
+              "status": "True",
+              "type": "ConfigurationsReady"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:13:59.915775Z",
+              "status": "True",
+              "type": "RoutesReady"
+            }
+          ],
+          "latestCreatedRevisionName": "gdgoc-backend-00002-qbv",
+          "latestReadyRevisionName": "gdgoc-backend-00002-qbv",
+          "observedGeneration": 2,
+          "traffic": [
+            {
+              "latestRevision": true,
+              "percent": 100,
+              "revisionName": "gdgoc-backend-00002-qbv"
+            }
+          ],
+          "url": "https://gdgoc-backend-tito66tebq-an.a.run.app"
+        }
+      },
+      "serviceName": "run.googleapis.com",
+      "status": {
+        "message": "Ready condition status changed to True for Service gdgoc-backend."
+      }
+    },
+    "receiveTimestamp": "2026-03-20T17:14:00.517080607Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-03-20T17:13:59.955896Z"
+  },
+  {
+    "insertId": "n284p3d66u0",
+    "logName": "projects/igneous-effort-426003-q1/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "/Services.ReplaceService",
+      "resourceName": "namespaces/igneous-effort-426003-q1/revisions/gdgoc-backend-00002-qbv",
+      "response": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.Revision",
+        "apiVersion": "serving.knative.dev/v1",
+        "kind": "Revision",
+        "metadata": {
+          "annotations": {
+            "autoscaling.knative.dev/maxScale": "20",
+            "run.googleapis.com/client-name": "gcloud",
+            "run.googleapis.com/client-version": "561.0.0",
+            "run.googleapis.com/operation-id": "ee276b11-5d03-4522-b897-c884a128cdd6",
+            "run.googleapis.com/startup-cpu-boost": "true",
+            "serving.knative.dev/creator": "harukapenguin98@gmail.com"
+          },
+          "creationTimestamp": "2026-03-20T17:13:44.512575Z",
+          "generation": 1,
+          "labels": {
+            "client.knative.dev/nonce": "khrsybxlki",
+            "cloud.googleapis.com/location": "asia-northeast1",
+            "run.googleapis.com/startupProbeType": "Default",
+            "serving.knative.dev/configuration": "gdgoc-backend",
+            "serving.knative.dev/configurationGeneration": "2",
+            "serving.knative.dev/route": "gdgoc-backend",
+            "serving.knative.dev/service": "gdgoc-backend",
+            "serving.knative.dev/serviceUid": "fe62b9ec-4f2a-433e-a76f-53d214401071"
+          },
+          "name": "gdgoc-backend-00002-qbv",
+          "namespace": "784133699756",
+          "ownerReferences": [
+            {
+              "apiVersion": "serving.knative.dev/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "Configuration",
+              "name": "gdgoc-backend",
+              "uid": "33533bef-e594-41e9-a29d-393ea4ed83e7"
+            }
+          ],
+          "resourceVersion": "AAZNd8+KVzU",
+          "selfLink": "/apis/serving.knative.dev/v1/namespaces/784133699756/revisions/gdgoc-backend-00002-qbv",
+          "uid": "c7eae2cd-ad84-4f8e-a22d-96a6ef821b75"
+        },
+        "spec": {
+          "containerConcurrency": 80,
+          "containers": [
+            {
+              "env": [
+                {
+                  "name": "USE_REAL_APIS",
+                  "value": "true"
+                },
+                {
+                  "name": "VERTEX_LOCATION",
+                  "value": "us-central1"
+                },
+                {
+                  "name": "GEMINI_FLASH_MODEL",
+                  "value": "gemini-1.5-flash"
+                },
+                {
+                  "name": "GEMINI_PRO_MODEL",
+                  "value": "gemini-1.5-pro"
+                },
+                {
+                  "name": "FRONTEND_BASE_URL",
+                  "value": "https://gdgoc-frontend-tito66tebq-an.a.run.app"
+                },
+                {
+                  "name": "X_OAUTH_REDIRECT_URI",
+                  "value": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/auth/x/callback"
+                },
+                {
+                  "name": "X_BEARER_TOKEN",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "latest",
+                      "name": "x-bearer-token"
+                    }
+                  }
+                },
+                {
+                  "name": "GOOGLE_API_KEY",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "latest",
+                      "name": "google-api-key"
+                    }
+                  }
+                },
+                {
+                  "name": "X_OAUTH_CLIENT_ID",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "latest",
+                      "name": "x-oauth-client-id"
+                    }
+                  }
+                },
+                {
+                  "name": "X_OAUTH_CLIENT_SECRET",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "latest",
+                      "name": "x-oauth-client-secret"
+                    }
+                  }
+                }
+              ],
+              "image": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend@sha256:3c47a28cf0115a2b1c017f9f79f8335d0440864c5f30dc49ecefe7e118d07de0",
+              "name": "gdgoc-backend-1",
+              "ports": [
+                {
+                  "containerPort": 8080,
+                  "name": "http1"
+                }
+              ],
+              "resources": {
+                "limits": {
+                  "cpu": "1000m",
+                  "memory": "512Mi"
+                }
+              },
+              "startupProbe": {
+                "failureThreshold": 1,
+                "periodSeconds": 240,
+                "tcpSocket": {
+                  "port": 8080
+                },
+                "timeoutSeconds": 240
+              }
+            }
+          ],
+          "serviceAccountName": "784133699756-compute@developer.gserviceaccount.com",
+          "timeoutSeconds": 300
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-03-20T17:13:58.660917Z",
+              "message": "Deploying revision succeeded in 14.15s.",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:13:58.604564Z",
+              "message": "Containers became healthy in 4.04s.",
+              "status": "True",
+              "type": "ContainerHealthy"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:13:50.926204Z",
+              "message": "Container image import completed in 5.85s.",
+              "status": "True",
+              "type": "ContainerReady"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T17:13:53.758175Z",
+              "message": "Provisioning imported containers completed in 2.83s. Checking container health. This will wait for up to 4m for the configured startup probe, including an initial delay of 0s.",
+              "status": "True",
+              "type": "ResourcesAvailable"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "imageDigest": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend@sha256:3c47a28cf0115a2b1c017f9f79f8335d0440864c5f30dc49ecefe7e118d07de0",
+              "name": "gdgoc-backend-1"
+            }
+          ],
+          "imageDigest": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend@sha256:3c47a28cf0115a2b1c017f9f79f8335d0440864c5f30dc49ecefe7e118d07de0",
+          "logUrl": "https://console.cloud.google.com/logs/viewer?project=igneous-effort-426003-q1&resource=cloud_run_revision/service_name/gdgoc-backend/revision_name/gdgoc-backend-00002-qbv&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22gdgoc-backend%22%0Aresource.labels.revision_name%3D%22gdgoc-backend-00002-qbv%22",
+          "observedGeneration": 1
+        }
+      },
+      "serviceName": "run.googleapis.com",
+      "status": {
+        "message": "Ready condition status changed to True for Revision gdgoc-backend-00002-qbv with message: Deploying revision succeeded in 14.15s."
+      }
+    },
+    "receiveTimestamp": "2026-03-20T17:13:58.783273954Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-03-20T17:13:58.674716Z"
+  },
+  {
+    "insertId": "69bd805600091069de6a4291",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-20T17:13:58.880195007Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Default STARTUP TCP probe succeeded after 1 attempt for container \"gdgoc-backend-1\" on port 8080.",
+    "timestamp": "2026-03-20T17:13:58.594025Z"
+  },
+  {
+    "insertId": "69bd8056000908e7424735f1",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:13:58.907211019Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)",
+    "timestamp": "2026-03-20T17:13:58.592103Z"
+  },
+  {
+    "insertId": "69bd80560008c6061bc631b8",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:13:58.907211019Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Application startup complete.",
+    "timestamp": "2026-03-20T17:13:58.574982Z"
+  },
+  {
+    "insertId": "69bd80560008b01e3d861e07",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:13:58.907211019Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Waiting for application startup.",
+    "timestamp": "2026-03-20T17:13:58.569374Z"
+  },
+  {
+    "insertId": "69bd80560008afabc04dd377",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:13:58.572526850Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Started server process [1]",
+    "timestamp": "2026-03-20T17:13:58.569259Z"
+  },
+  {
+    "insertId": "69bd8051000d6a3def5b9c9f",
+    "labels": {
+      "instanceId": "00da6cd2c4fef7e6ab50095faab1e865057583c543fe5c3f66831e18beb6a6f3295cf1bb981bd0a812f372b14f9373346c9ee084e9cb38d5ad297687800e5094f2a474c188a5693bbf1fdec1054cc5984099",
+      "scaling_reason": "DEPLOYMENT_ROLLOUT"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-20T17:13:53.884544903Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00002-qbv",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check.",
+    "timestamp": "2026-03-20T17:13:53.879165Z"
+  },
+  {
+    "insertId": "1vfw4khdgluy",
+    "logName": "projects/igneous-effort-426003-q1/logs/cloudaudit.googleapis.com%2Factivity",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "authenticationInfo": {
+        "oauthInfo": {
+          "oauthClientId": "32555940559.apps.googleusercontent.com"
+        },
+        "principalEmail": "harukapenguin98@gmail.com",
+        "principalSubject": "user:harukapenguin98@gmail.com"
+      },
+      "authorizationInfo": [
+        {
+          "granted": true,
+          "permission": "run.services.update",
+          "permissionType": "ADMIN_WRITE",
+          "resource": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+          "resourceAttributes": {}
+        },
+        {
+          "granted": true,
+          "permission": "run.services.update",
+          "permissionType": "ADMIN_WRITE",
+          "resource": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+          "resourceAttributes": {
+            "name": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+            "service": "run.googleapis.com/",
+            "type": "run.googleapis.com/Service"
+          }
+        }
+      ],
+      "methodName": "google.cloud.run.v1.Services.ReplaceService",
+      "request": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.ReplaceServiceRequest",
+        "name": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+        "service": {
+          "apiVersion": "serving.knative.dev/v1",
+          "kind": "Service",
+          "metadata": {
+            "annotations": {
+              "run.googleapis.com/client-name": "gcloud",
+              "run.googleapis.com/client-version": "561.0.0",
+              "run.googleapis.com/ingress": "all",
+              "run.googleapis.com/ingress-status": "all",
+              "run.googleapis.com/maxScale": "20",
+              "run.googleapis.com/operation-id": "04d474dd-62d5-4885-8715-ad994f0a5370",
+              "run.googleapis.com/urls": "[\"https://gdgoc-backend-784133699756.asia-northeast1.run.app\",\"https://gdgoc-backend-tito66tebq-an.a.run.app\"]",
+              "serving.knative.dev/creator": "harukapenguin98@gmail.com",
+              "serving.knative.dev/lastModifier": "harukapenguin98@gmail.com"
+            },
+            "creationTimestamp": "2026-03-20T16:38:45.122745Z",
+            "generation": 1,
+            "labels": {
+              "cloud.googleapis.com/location": "asia-northeast1"
+            },
+            "name": "gdgoc-backend",
+            "namespace": "784133699756",
+            "resourceVersion": "AAZNd1J4HNU",
+            "selfLink": "/apis/serving.knative.dev/v1/namespaces/784133699756/services/gdgoc-backend",
+            "uid": "fe62b9ec-4f2a-433e-a76f-53d214401071"
+          },
+          "spec": {
+            "template": {
+              "metadata": {
+                "annotations": {
+                  "run.googleapis.com/client-name": "gcloud",
+                  "run.googleapis.com/client-version": "561.0.0",
+                  "run.googleapis.com/startup-cpu-boost": "true"
+                },
+                "labels": {
+                  "client.knative.dev/nonce": "khrsybxlki",
+                  "run.googleapis.com/startupProbeType": "Default"
+                }
+              },
+              "spec": {
+                "containerConcurrency": 80,
+                "containers": [
+                  {
+                    "image": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend:latest",
+                    "resources": {
+                      "limits": {
+                        "cpu": "1000m",
+                        "memory": "512Mi"
+                      }
+                    }
+                  }
+                ],
+                "serviceAccountName": "784133699756-compute@developer.gserviceaccount.com",
+                "timeoutSeconds": 300
+              }
+            },
+            "traffic": [
+              {
+                "latestRevision": true,
+                "percent": 100
+              }
+            ]
+          },
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-03-20T16:39:00.314325Z",
+                "status": "True",
+                "type": "Ready"
+              },
+              {
+                "lastTransitionTime": "2026-03-20T16:38:54.303695Z",
+                "status": "True",
+                "type": "ConfigurationsReady"
+              },
+              {
+                "lastTransitionTime": "2026-03-20T16:39:00.287034Z",
+                "status": "True",
+                "type": "RoutesReady"
+              }
+            ],
+            "latestCreatedRevisionName": "gdgoc-backend-00001-htg",
+            "latestReadyRevisionName": "gdgoc-backend-00001-htg",
+            "observedGeneration": 1,
+            "traffic": [
+              {
+                "latestRevision": true,
+                "percent": 100,
+                "revisionName": "gdgoc-backend-00001-htg"
+              }
+            ],
+            "url": "https://gdgoc-backend-tito66tebq-an.a.run.app"
+          }
+        }
+      },
+      "requestMetadata": {
+        "callerIp": "2405:1204:5191:eb00:824:3366:e395:d819",
+        "callerSuppliedUserAgent": "google-cloud-sdk gcloud/561.0.0 command/gcloud.run.deploy invocation-id/81bdf7cba8df45ab990166f6d3ea7051 environment/None environment-version/None client-os/WINDOWS client-os-ver/10.0.26200 client-pltf-arch/x86_64 interactive/False from-script/False python/3.13.8 term/  (Windows NT 10.0.26200),gzip(gfe)",
+        "destinationAttributes": {},
+        "requestAttributes": {
+          "auth": {},
+          "time": "2026-03-20T17:13:44.466237Z"
+        }
+      },
+      "resourceLocation": {
+        "currentLocations": [
+          "asia-northeast1"
+        ]
+      },
+      "resourceName": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+      "serviceName": "run.googleapis.com",
+      "status": {}
+    },
+    "receiveTimestamp": "2026-03-20T17:13:45.262147610Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "NOTICE",
+    "timestamp": "2026-03-20T17:13:43.560118Z"
+  },
+  {
+    "insertId": "69bd7f140000acc6a3dad204",
+    "labels": {
+      "instanceId": "00da6cd2c4a17e8427be85f983256b9657a3c49653758038f0f9290c012d451cd6482c176515164906db0f0e454275c0dba41a513e59f82ee489f6c9f593d3104398109c95aacd4993cf0f199dffae3517"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:08:36.281079165Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00001-htg",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Finished server process [1]",
+    "timestamp": "2026-03-20T17:08:36.044230Z"
+  },
+  {
+    "insertId": "69bd7f140000ac56d0a84fd4",
+    "labels": {
+      "instanceId": "00da6cd2c4a17e8427be85f983256b9657a3c49653758038f0f9290c012d451cd6482c176515164906db0f0e454275c0dba41a513e59f82ee489f6c9f593d3104398109c95aacd4993cf0f199dffae3517"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:08:36.281079165Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00001-htg",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Application shutdown complete.",
+    "timestamp": "2026-03-20T17:08:36.044118Z"
+  },
+  {
+    "insertId": "69bd7f140000abd0abde3f61",
+    "labels": {
+      "instanceId": "00da6cd2c4a17e8427be85f983256b9657a3c49653758038f0f9290c012d451cd6482c176515164906db0f0e454275c0dba41a513e59f82ee489f6c9f593d3104398109c95aacd4993cf0f199dffae3517"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:08:36.281079165Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00001-htg",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Waiting for application shutdown.",
+    "timestamp": "2026-03-20T17:08:36.043984Z"
+  },
+  {
+    "insertId": "69bd7f13000e61c72380488c",
+    "labels": {
+      "instanceId": "00da6cd2c4a17e8427be85f983256b9657a3c49653758038f0f9290c012d451cd6482c176515164906db0f0e454275c0dba41a513e59f82ee489f6c9f593d3104398109c95aacd4993cf0f199dffae3517"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T17:08:35.949190904Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00001-htg",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Shutting down",
+    "timestamp": "2026-03-20T17:08:35.942535Z"
+  },
+  {
+    "insertId": "69bd7b8f0003da5bc454435b",
+    "labels": {
+      "instanceId": "00da6cd2c4a17e8427be85f983256b9657a3c49653758038f0f9290c012d451cd6482c176515164906db0f0e454275c0dba41a513e59f82ee489f6c9f593d3104398109c95aacd4993cf0f199dffae3517"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-20T16:53:35.257701964Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00001-htg",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:47708 - \"GET /api/health HTTP/1.1\" 200 OK",
+    "timestamp": "2026-03-20T16:53:35.252507Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.014714561s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2405:1204:5191:eb00:824:3366:e395:d819",
+      "requestMethod": "GET",
+      "requestSize": "335",
+      "requestUrl": "https://gdgoc-backend-tito66tebq-an.a.run.app/api/health",
+      "responseSize": "111",
+      "serverIp": "2600:1900:4241:200::",
+      "status": 200,
+      "userAgent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; ja-JP) WindowsPowerShell/5.1.26100.7920"
+    },
+    "insertId": "69bd7b8f0003ddab4330393c",
+    "labels": {
+      "instanceId": "00da6cd2c4a17e8427be85f983256b9657a3c49653758038f0f9290c012d451cd6482c176515164906db0f0e454275c0dba41a513e59f82ee489f6c9f593d3104398109c95aacd4993cf0f199dffae3517"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-03-20T16:53:35.257445005Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00001-htg",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "20591f75f8df5aaf",
+    "timestamp": "2026-03-20T16:53:35.232523Z",
+    "trace": "projects/igneous-effort-426003-q1/traces/afd488941a2a36a6ef098165ce7c7ce4",
+    "traceSampled": true
+  },
+  {
+    "insertId": "-3b8c0sdojdc",
+    "logName": "projects/igneous-effort-426003-q1/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "/Services.CreateService",
+      "resourceName": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+      "response": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.Service",
+        "apiVersion": "serving.knative.dev/v1",
+        "kind": "Service",
+        "metadata": {
+          "annotations": {
+            "run.googleapis.com/client-name": "gcloud",
+            "run.googleapis.com/client-version": "561.0.0",
+            "run.googleapis.com/ingress": "all",
+            "run.googleapis.com/ingress-status": "all",
+            "run.googleapis.com/maxScale": "20",
+            "run.googleapis.com/operation-id": "04d474dd-62d5-4885-8715-ad994f0a5370",
+            "run.googleapis.com/urls": "[\"https://gdgoc-backend-784133699756.asia-northeast1.run.app\",\"https://gdgoc-backend-tito66tebq-an.a.run.app\"]",
+            "serving.knative.dev/creator": "harukapenguin98@gmail.com",
+            "serving.knative.dev/lastModifier": "harukapenguin98@gmail.com"
+          },
+          "creationTimestamp": "2026-03-20T16:38:45.122745Z",
+          "generation": 1,
+          "labels": {
+            "cloud.googleapis.com/location": "asia-northeast1"
+          },
+          "name": "gdgoc-backend",
+          "namespace": "784133699756",
+          "resourceVersion": "AAZNd1J4HNU",
+          "selfLink": "/apis/serving.knative.dev/v1/namespaces/784133699756/services/gdgoc-backend",
+          "uid": "fe62b9ec-4f2a-433e-a76f-53d214401071"
+        },
+        "spec": {
+          "template": {
+            "metadata": {
+              "annotations": {
+                "run.googleapis.com/client-name": "gcloud",
+                "run.googleapis.com/client-version": "561.0.0",
+                "run.googleapis.com/startup-cpu-boost": "true"
+              },
+              "labels": {
+                "client.knative.dev/nonce": "rsbdbjlqcx",
+                "run.googleapis.com/startupProbeType": "Default"
+              }
+            },
+            "spec": {
+              "containerConcurrency": 80,
+              "containers": [
+                {
+                  "env": [
+                    {
+                      "name": "USE_REAL_APIS",
+                      "value": "false"
+                    },
+                    {
+                      "name": "VERTEX_LOCATION",
+                      "value": "us-central1"
+                    },
+                    {
+                      "name": "GEMINI_FLASH_MODEL",
+                      "value": "gemini-1.5-flash"
+                    },
+                    {
+                      "name": "GEMINI_PRO_MODEL",
+                      "value": "gemini-1.5-pro"
+                    },
+                    {
+                      "name": "FRONTEND_BASE_URL",
+                      "value": "https://gdgoc-frontend-PLACEHOLDER.a.run.app"
+                    }
+                  ],
+                  "image": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend:latest",
+                  "ports": [
+                    {
+                      "containerPort": 8080,
+                      "name": "http1"
+                    }
+                  ],
+                  "resources": {
+                    "limits": {
+                      "cpu": "1000m",
+                      "memory": "512Mi"
+                    }
+                  },
+                  "startupProbe": {
+                    "failureThreshold": 1,
+                    "periodSeconds": 240,
+                    "tcpSocket": {
+                      "port": 8080
+                    },
+                    "timeoutSeconds": 240
+                  }
+                }
+              ],
+              "serviceAccountName": "784133699756-compute@developer.gserviceaccount.com",
+              "timeoutSeconds": 300
+            }
+          },
+          "traffic": [
+            {
+              "latestRevision": true,
+              "percent": 100
+            }
+          ]
+        },
+        "status": {
+          "address": {
+            "url": "https://gdgoc-backend-tito66tebq-an.a.run.app"
+          },
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-03-20T16:39:00.314325Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T16:38:54.303695Z",
+              "status": "True",
+              "type": "ConfigurationsReady"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T16:39:00.287034Z",
+              "status": "True",
+              "type": "RoutesReady"
+            }
+          ],
+          "latestCreatedRevisionName": "gdgoc-backend-00001-htg",
+          "latestReadyRevisionName": "gdgoc-backend-00001-htg",
+          "observedGeneration": 1,
+          "traffic": [
+            {
+              "latestRevision": true,
+              "percent": 100,
+              "revisionName": "gdgoc-backend-00001-htg"
+            }
+          ],
+          "url": "https://gdgoc-backend-tito66tebq-an.a.run.app"
+        }
+      },
+      "serviceName": "run.googleapis.com",
+      "status": {
+        "message": "Ready condition status changed to True for Service gdgoc-backend."
+      }
+    },
+    "receiveTimestamp": "2026-03-20T16:39:00.396016946Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-03-20T16:39:00.321930Z"
+  },
+  {
+    "insertId": "b5xzyodio3i",
+    "logName": "projects/igneous-effort-426003-q1/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "/Services.CreateService",
+      "resourceName": "namespaces/igneous-effort-426003-q1/revisions/gdgoc-backend-00001-htg",
+      "response": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.Revision",
+        "apiVersion": "serving.knative.dev/v1",
+        "kind": "Revision",
+        "metadata": {
+          "annotations": {
+            "run.googleapis.com/client-name": "gcloud",
+            "run.googleapis.com/client-version": "561.0.0",
+            "run.googleapis.com/operation-id": "04d474dd-62d5-4885-8715-ad994f0a5370",
+            "run.googleapis.com/startup-cpu-boost": "true",
+            "serving.knative.dev/creator": "harukapenguin98@gmail.com"
+          },
+          "creationTimestamp": "2026-03-20T16:38:45.398378Z",
+          "generation": 1,
+          "labels": {
+            "client.knative.dev/nonce": "rsbdbjlqcx",
+            "cloud.googleapis.com/location": "asia-northeast1",
+            "run.googleapis.com/startupProbeType": "Default",
+            "serving.knative.dev/configuration": "gdgoc-backend",
+            "serving.knative.dev/configurationGeneration": "1",
+            "serving.knative.dev/route": "gdgoc-backend",
+            "serving.knative.dev/service": "gdgoc-backend",
+            "serving.knative.dev/serviceUid": "fe62b9ec-4f2a-433e-a76f-53d214401071"
+          },
+          "name": "gdgoc-backend-00001-htg",
+          "namespace": "784133699756",
+          "ownerReferences": [
+            {
+              "apiVersion": "serving.knative.dev/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "Configuration",
+              "name": "gdgoc-backend",
+              "uid": "33533bef-e594-41e9-a29d-393ea4ed83e7"
+            }
+          ],
+          "resourceVersion": "AAZNd1JkqkI",
+          "selfLink": "/apis/serving.knative.dev/v1/namespaces/784133699756/revisions/gdgoc-backend-00001-htg",
+          "uid": "9dd01fab-036f-49f7-abea-73bfe43e8fb5"
+        },
+        "spec": {
+          "containerConcurrency": 80,
+          "containers": [
+            {
+              "env": [
+                {
+                  "name": "USE_REAL_APIS",
+                  "value": "false"
+                },
+                {
+                  "name": "VERTEX_LOCATION",
+                  "value": "us-central1"
+                },
+                {
+                  "name": "GEMINI_FLASH_MODEL",
+                  "value": "gemini-1.5-flash"
+                },
+                {
+                  "name": "GEMINI_PRO_MODEL",
+                  "value": "gemini-1.5-pro"
+                },
+                {
+                  "name": "FRONTEND_BASE_URL",
+                  "value": "https://gdgoc-frontend-PLACEHOLDER.a.run.app"
+                }
+              ],
+              "image": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend@sha256:6e9caa5946d1181cf568f7e8df00e09d36077e192f8ba6d099c274cf9f744ebb",
+              "name": "gdgoc-backend-1",
+              "ports": [
+                {
+                  "containerPort": 8080,
+                  "name": "http1"
+                }
+              ],
+              "resources": {
+                "limits": {
+                  "cpu": "1000m",
+                  "memory": "512Mi"
+                }
+              },
+              "startupProbe": {
+                "failureThreshold": 1,
+                "periodSeconds": 240,
+                "tcpSocket": {
+                  "port": 8080
+                },
+                "timeoutSeconds": 240
+              }
+            }
+          ],
+          "serviceAccountName": "784133699756-compute@developer.gserviceaccount.com",
+          "timeoutSeconds": 300
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-03-20T16:38:59.039810Z",
+              "message": "Deploying revision succeeded in 13.64s.",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T16:38:58.987336Z",
+              "message": "Containers became healthy in 3.13s.",
+              "status": "True",
+              "type": "ContainerHealthy"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T16:38:54.210381Z",
+              "message": "Container image import completed in 8.16s.",
+              "status": "True",
+              "type": "ContainerReady"
+            },
+            {
+              "lastTransitionTime": "2026-03-20T16:38:55.622950Z",
+              "message": "Provisioning imported containers completed in 1.41s. Checking container health. This will wait for up to 4m for the configured startup probe, including an initial delay of 0s.",
+              "status": "True",
+              "type": "ResourcesAvailable"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "imageDigest": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend@sha256:6e9caa5946d1181cf568f7e8df00e09d36077e192f8ba6d099c274cf9f744ebb",
+              "name": "gdgoc-backend-1"
+            }
+          ],
+          "imageDigest": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend@sha256:6e9caa5946d1181cf568f7e8df00e09d36077e192f8ba6d099c274cf9f744ebb",
+          "logUrl": "https://console.cloud.google.com/logs/viewer?project=igneous-effort-426003-q1&resource=cloud_run_revision/service_name/gdgoc-backend/revision_name/gdgoc-backend-00001-htg&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22gdgoc-backend%22%0Aresource.labels.revision_name%3D%22gdgoc-backend-00001-htg%22",
+          "observedGeneration": 1
+        }
+      },
+      "serviceName": "run.googleapis.com",
+      "status": {
+        "message": "Ready condition status changed to True for Revision gdgoc-backend-00001-htg with message: Deploying revision succeeded in 13.64s."
+      }
+    },
+    "receiveTimestamp": "2026-03-20T16:38:59.658968365Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00001-htg",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-03-20T16:38:59.050366Z"
+  },
+  {
+    "insertId": "69bd7822000efcd96fced32e",
+    "labels": {
+      "instanceId": "00da6cd2c4a17e8427be85f983256b9657a3c49653758038f0f9290c012d451cd6482c176515164906db0f0e454275c0dba41a513e59f82ee489f6c9f593d3104398109c95aacd4993cf0f199dffae3517"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-20T16:38:59.089863755Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00001-htg",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Default STARTUP TCP probe succeeded after 1 attempt for container \"gdgoc-backend-1\" on port 8080.",
+    "timestamp": "2026-03-20T16:38:58.982233Z"
+  },
+  {
+    "insertId": "69bd7822000ef9836b5ae4eb",
+    "labels": {
+      "instanceId": "00da6cd2c4a17e8427be85f983256b9657a3c49653758038f0f9290c012d451cd6482c176515164906db0f0e454275c0dba41a513e59f82ee489f6c9f593d3104398109c95aacd4993cf0f199dffae3517"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T16:38:59.304598296Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00001-htg",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)",
+    "timestamp": "2026-03-20T16:38:58.981379Z"
+  },
+  {
+    "insertId": "69bd7822000ed1fe2e3d24eb",
+    "labels": {
+      "instanceId": "00da6cd2c4a17e8427be85f983256b9657a3c49653758038f0f9290c012d451cd6482c176515164906db0f0e454275c0dba41a513e59f82ee489f6c9f593d3104398109c95aacd4993cf0f199dffae3517"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T16:38:59.304598296Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00001-htg",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Application startup complete.",
+    "timestamp": "2026-03-20T16:38:58.971262Z"
+  },
+  {
+    "insertId": "69bd7822000ec3e285d335fa",
+    "labels": {
+      "instanceId": "00da6cd2c4a17e8427be85f983256b9657a3c49653758038f0f9290c012d451cd6482c176515164906db0f0e454275c0dba41a513e59f82ee489f6c9f593d3104398109c95aacd4993cf0f199dffae3517"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T16:38:59.304598296Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00001-htg",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Waiting for application startup.",
+    "timestamp": "2026-03-20T16:38:58.967650Z"
+  },
+  {
+    "insertId": "69bd7822000ec3b0a428e8ca",
+    "labels": {
+      "instanceId": "00da6cd2c4a17e8427be85f983256b9657a3c49653758038f0f9290c012d451cd6482c176515164906db0f0e454275c0dba41a513e59f82ee489f6c9f593d3104398109c95aacd4993cf0f199dffae3517"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-20T16:38:58.971430905Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00001-htg",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     Started server process [1]",
+    "timestamp": "2026-03-20T16:38:58.967600Z"
+  },
+  {
+    "insertId": "69bd781f000b7f2d8d6f0c9e",
+    "labels": {
+      "instanceId": "00da6cd2c4a17e8427be85f983256b9657a3c49653758038f0f9290c012d451cd6482c176515164906db0f0e454275c0dba41a513e59f82ee489f6c9f593d3104398109c95aacd4993cf0f199dffae3517",
+      "scaling_reason": "DEPLOYMENT_ROLLOUT"
+    },
+    "logName": "projects/igneous-effort-426003-q1/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-20T16:38:55.758493078Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "gdgoc-backend",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "gdgoc-backend-00001-htg",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check.",
+    "timestamp": "2026-03-20T16:38:55.753453Z"
+  },
+  {
+    "insertId": "sl0p2edn41f",
+    "logName": "projects/igneous-effort-426003-q1/logs/cloudaudit.googleapis.com%2Factivity",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "authenticationInfo": {
+        "oauthInfo": {
+          "oauthClientId": "32555940559.apps.googleusercontent.com"
+        },
+        "principalEmail": "harukapenguin98@gmail.com",
+        "principalSubject": "user:harukapenguin98@gmail.com"
+      },
+      "authorizationInfo": [
+        {
+          "granted": true,
+          "permission": "run.services.create",
+          "permissionType": "ADMIN_WRITE",
+          "resource": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+          "resourceAttributes": {}
+        },
+        {
+          "granted": true,
+          "permission": "run.services.create",
+          "permissionType": "ADMIN_WRITE",
+          "resource": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+          "resourceAttributes": {
+            "name": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+            "service": "run.googleapis.com/",
+            "type": "run.googleapis.com/Service"
+          }
+        }
+      ],
+      "methodName": "google.cloud.run.v1.Services.CreateService",
+      "request": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.CreateServiceRequest",
+        "parent": "namespaces/igneous-effort-426003-q1",
+        "service": {
+          "apiVersion": "serving.knative.dev/v1",
+          "kind": "Service",
+          "metadata": {
+            "annotations": {
+              "run.googleapis.com/client-name": "gcloud",
+              "run.googleapis.com/client-version": "561.0.0"
+            },
+            "name": "gdgoc-backend",
+            "namespace": "igneous-effort-426003-q1"
+          },
+          "spec": {
+            "template": {
+              "metadata": {
+                "annotations": {
+                  "run.googleapis.com/client-name": "gcloud",
+                  "run.googleapis.com/client-version": "561.0.0",
+                  "run.googleapis.com/startup-cpu-boost": "True"
+                },
+                "labels": {
+                  "client.knative.dev/nonce": "rsbdbjlqcx"
+                }
+              },
+              "spec": {
+                "containers": [
+                  {
+                    "image": "asia-northeast1-docker.pkg.dev/igneous-effort-426003-q1/gdgoc-repo/gdgoc-backend:latest",
+                    "name": ""
+                  }
+                ]
+              }
+            }
+          },
+          "status": {}
+        }
+      },
+      "requestMetadata": {
+        "callerIp": "2405:1204:5191:eb00:824:3366:e395:d819",
+        "callerSuppliedUserAgent": "google-cloud-sdk gcloud/561.0.0 command/gcloud.run.deploy invocation-id/e5e9caf31fab4bafaa23206e1f664927 environment/None environment-version/None client-os/WINDOWS client-os-ver/10.0.26200 client-pltf-arch/x86_64 interactive/True from-script/False python/3.13.8 term/  (Windows NT 10.0.26200),gzip(gfe)",
+        "destinationAttributes": {},
+        "requestAttributes": {
+          "auth": {},
+          "time": "2026-03-20T16:38:45.349053Z"
+        }
+      },
+      "resourceLocation": {
+        "currentLocations": [
+          "asia-northeast1"
+        ]
+      },
+      "resourceName": "namespaces/igneous-effort-426003-q1/services/gdgoc-backend",
+      "serviceName": "run.googleapis.com",
+      "status": {}
+    },
+    "receiveTimestamp": "2026-03-20T16:38:45.812121383Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "",
+        "location": "asia-northeast1",
+        "project_id": "igneous-effort-426003-q1",
+        "revision_name": "",
+        "service_name": "gdgoc-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "NOTICE",
+    "timestamp": "2026-03-20T16:38:44.890273Z"
+  }
+]
