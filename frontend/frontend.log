@@ -1,0 +1,12 @@
+
+> quiet-brew-frontend@0.1.0 dev
+> next dev -p 3000 -p 3000
+
+  ▲ Next.js 14.2.5
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 1887ms
+ ○ Compiling / ...
+ ✓ Compiled / in 3.2s (2415 modules)
+ HEAD / 200 in 3370ms
