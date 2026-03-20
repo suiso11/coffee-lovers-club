@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from urllib.parse import urlencode
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 
@@ -150,7 +150,7 @@ def _generate_code_challenge(code_verifier: str) -> str:
 
 
 @app.get("/api/auth/x/login", response_model=XOAuthStartResponse)
-def x_oauth_login() -> XOAuthStartResponse:
+def x_oauth_login(redirect: bool = Query(default=False)) -> XOAuthStartResponse | RedirectResponse:
     if not settings.x_oauth_client_id:
         raise HTTPException(status_code=500, detail="X OAuth設定が不足しています。")
 
@@ -171,6 +171,8 @@ def x_oauth_login() -> XOAuthStartResponse:
         "code_challenge_method": "S256",
     }
     auth_url = f"https://twitter.com/i/oauth2/authorize?{urlencode(params)}"
+    if redirect:
+        return RedirectResponse(url=auth_url, status_code=302)
     return XOAuthStartResponse(authorization_url=auth_url, state=state)
 
 

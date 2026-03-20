@@ -12,6 +12,12 @@ class SessionStartResponse(BaseModel):
     start_method: str
 
 
+class FictitiousNewsItem(BaseModel):
+    headline: str
+    source_id: str
+    source_url: str
+
+
 class AnalysisResult(BaseModel):
     count: int
     score: float
@@ -19,6 +25,7 @@ class AnalysisResult(BaseModel):
     source_ids: list[str]
     emotions: list[str] = []
     fictitious_news: list[str] = []  # Added for "Kyoko Shimbun" style news
+    news_items: list[FictitiousNewsItem] = []
     timeline_mode: str = "user"
     fallback_used: bool = False
     language_breakdown: dict[str, int] = {"ja": 0, "en": 0, "other": 0}

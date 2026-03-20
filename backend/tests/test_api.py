@@ -1,7 +1,10 @@
-﻿import time
+﻿import os
+import time
 from datetime import datetime, timedelta, timezone
 
 from fastapi.testclient import TestClient
+
+os.environ["USE_REAL_APIS"] = "false"
 
 from app.main import app
 from app.storage.repository import cleanup_expired, get_oauth_token, init_db, save_oauth_token, save_session_rows
@@ -23,7 +26,9 @@ def test_structured_json_keys_exist():
     assert "summary" in result
     assert "source_ids" in result
     assert "emotions" in result
+    assert "news_items" in result
     assert "timeline_mode" in result
+    assert isinstance(result["news_items"], list)
 
 
 def test_variable_duration_session():

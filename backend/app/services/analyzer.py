@@ -3,7 +3,7 @@
 import re
 from collections import Counter
 
-from app.schemas import AnalysisResult
+from app.schemas import AnalysisResult, FictitiousNewsItem
 from app.services.gemini_client import GeminiClient
 from app.services.x_client import XClient
 
@@ -58,6 +58,14 @@ class Analyzer:
             source_ids=[str(x) for x in llm_result["source_ids"]],
             emotions=[str(x) for x in llm_result.get("emotions", [])],
             fictitious_news=[str(x) for x in llm_result.get("fictitious_news", [])],
+            news_items=[
+                FictitiousNewsItem(
+                    headline=str(item["headline"]),
+                    source_id=str(item["source_id"]),
+                    source_url=str(item["source_url"]),
+                )
+                for item in llm_result.get("news_items", [])
+            ],
             timeline_mode=timeline_mode,
             fallback_used=bool(x_fallback or llm_fallback),
             language_breakdown={

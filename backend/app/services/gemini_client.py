@@ -53,14 +53,17 @@ class GeminiClient:
             
         parsed = self._parse_json_response(response.text.strip())
 
-        fictitious_news = parsed.get("fictitious_news") or []
+        source_ids = [str(x) for x in parsed.get("source_ids", [])]
+        news_items = self._normalize_news_items(parsed, source_ids)
+        fictitious_news = [item["headline"] for item in news_items]
         return {
             "count": int(parsed.get("count", 0)),
             "score": float(parsed.get("score", 0.0)),
             "summary": str(parsed.get("summary", "")),
-            "source_ids": [str(x) for x in parsed.get("source_ids", [])],
+            "source_ids": source_ids,
             "emotions": [str(x) for x in parsed.get("emotions", [])][:5],
-            "fictitious_news": [str(x) for x in fictitious_news][:3],
+            "fictitious_news": fictitious_news[:3],
+            "news_items": news_items[:3],
         }
 
     def _build_prompt(self, posts: list[dict]) -> str:
@@ -79,7 +82,12 @@ class GeminiClient:
                 "score": "float (0.0〜1.0、高いほど殺伐としている)",
                 "summary": "string (現実のタイムラインの簡潔な要約)",
                 "source_ids": ["string (元になったポストのID)"],
-                "fictitious_news": ["string (生成した虚構ニュースのタイトル3つ)"]
+                "news_items": [
+                    {
+                        "headline": "string (生成した虚構ニュースのタイトル)",
+                        "source_id": "string (このニュースの元ネタにしたポストID)"
+                    }
+                ]
             },
             "posts": posts,
         }
@@ -104,6 +112,46 @@ class GeminiClient:
             stripped = text.strip()
             stripped = stripped.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
             return json.loads(stripped)
+
+    def _normalize_news_items(self, parsed: dict[str, Any], source_ids: list[str]) -> list[dict[str, str]]:
+        raw_items = parsed.get("news_items") or []
+        normalized_items: list[dict[str, str]] = []
+        valid_source_ids = {str(source_id) for source_id in source_ids}
+
+        for raw_item in raw_items:
+            if not isinstance(raw_item, dict):
+                continue
+            headline = str(raw_item.get("headline", "")).strip()
+            source_id = str(raw_item.get("source_id", "")).strip()
+            if not headline or not source_id:
+                continue
+            if valid_source_ids and source_id not in valid_source_ids:
+                continue
+            normalized_items.append(
+                {
+                    "headline": headline,
+                    "source_id": source_id,
+                    "source_url": f"https://x.com/i/web/status/{source_id}",
+                }
+            )
+
+        if normalized_items:
+            return normalized_items
+
+        fallback_headlines = [str(item) for item in (parsed.get("fictitious_news") or []) if str(item).strip()]
+        paired_items: list[dict[str, str]] = []
+        for index, headline in enumerate(fallback_headlines[:3]):
+            if not source_ids:
+                break
+            source_id = source_ids[min(index, len(source_ids) - 1)]
+            paired_items.append(
+                {
+                    "headline": headline,
+                    "source_id": source_id,
+                    "source_url": f"https://x.com/i/web/status/{source_id}",
+                }
+            )
+        return paired_items
 
     async def evaluate_or_fallback(self, posts: list[dict]) -> tuple[dict[str, Any], bool]:
         if not self.use_real_apis:

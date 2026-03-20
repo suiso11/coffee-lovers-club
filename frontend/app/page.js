@@ -40,13 +40,47 @@ const API_BASE_URL = resolveApiBaseUrl();
 const X_LOGIN_URL = `${API_BASE_URL}/api/auth/x/login?redirect=true`;
 
 const fallbackResult = {
-  fictitious_news: ["（AIからの回答を待っています...）", "（静寂を醸造中...）", "（もう少しお待ちください...）"],
+  news_items: [
+    { headline: "（AIからの回答を待っています...）", source_url: "", source_id: "" },
+    { headline: "（静寂を醸造中...）", source_url: "", source_id: "" },
+    { headline: "（もう少しお待ちください...）", source_url: "", source_id: "" },
+  ],
 };
 
 const initialAnalysisMeta = {
   fallbackUsed: false,
   summary: "",
   sourceCount: 0,
+};
+
+const normalizeNewsItems = (apiResult, fallbackItems = []) => {
+  const rawItems = Array.isArray(apiResult?.news_items) ? apiResult.news_items : [];
+  const normalizedItems = rawItems
+    .map((item) => ({
+      headline: typeof item?.headline === "string" ? item.headline.trim() : "",
+      sourceId: typeof item?.source_id === "string" ? item.source_id.trim() : "",
+      sourceUrl: typeof item?.source_url === "string" ? item.source_url.trim() : "",
+    }))
+    .filter((item) => item.headline);
+
+  if (normalizedItems.length > 0) {
+    return normalizedItems;
+  }
+
+  const fallbackHeadlines = Array.isArray(apiResult?.fictitious_news) ? apiResult.fictitious_news : [];
+  const sourceIds = Array.isArray(apiResult?.source_ids) ? apiResult.source_ids : [];
+  const derivedItems = fallbackHeadlines
+    .map((headline, index) => {
+      const sourceId = typeof sourceIds[index] === "string" ? sourceIds[index] : "";
+      return {
+        headline,
+        sourceId,
+        sourceUrl: sourceId ? `https://x.com/i/web/status/${sourceId}` : "",
+      };
+    })
+    .filter((item) => typeof item.headline === "string" && item.headline.trim());
+
+  return derivedItems.length > 0 ? derivedItems : fallbackItems;
 };
 
 export default function Page() {
@@ -158,13 +192,13 @@ export default function Page() {
 
       const payload = await endRes.json();
       const apiResult = payload?.result || {};
-      const news = Array.isArray(apiResult.fictitious_news) ? apiResult.fictitious_news : [];
       const summary =
         typeof apiResult.summary === "string" && apiResult.summary.trim()
           ? apiResult.summary
           : "分析が完了しました";
       const sourceIds = Array.isArray(apiResult.source_ids) ? apiResult.source_ids : [];
       const fallbackUsed = Boolean(apiResult.fallback_used);
+      const newsItems = normalizeNewsItems(apiResult, fallbackResult.news_items);
 
       setAnalysisMeta({
         fallbackUsed,
@@ -173,10 +207,14 @@ export default function Page() {
       });
 
       setResult({
-        fictitious_news:
-          news.length > 0
-            ? news
-            : [summary, "（ニュース生成が空だったため要約を表示しています）", "（再試行すると改善する場合があります）"],
+        news_items:
+          newsItems.length > 0
+            ? newsItems
+            : [
+                { headline: summary, sourceId: "", sourceUrl: "" },
+                { headline: "（ニュース生成が空だったため要約を表示しています）", sourceId: "", sourceUrl: "" },
+                { headline: "（再試行すると改善する場合があります）", sourceId: "", sourceUrl: "" },
+              ],
       });
       setDebugData((p) => ({ ...p, error: "Success: backend analysis completed" }));
     } catch (e) {
@@ -190,10 +228,22 @@ export default function Page() {
         sourceCount: 0,
       });
       setResult({
-        fictitious_news: [
-          "締切の定義が『来世でも可』に変更(Fallback)",
-          "電車の遅延理由は『沿線でのリスの誕生会』(Fallback)",
-          "月曜日の廃止が決定。新暦を導入。(Fallback)",
+        news_items: [
+          {
+            headline: "締切の定義が『来世でも可』に変更(Fallback)",
+            sourceId: "1900000000000000004",
+            sourceUrl: "https://x.com/i/web/status/1900000000000000004",
+          },
+          {
+            headline: "電車の遅延理由は『沿線でのリスの誕生会』(Fallback)",
+            sourceId: "1900000000000000005",
+            sourceUrl: "https://x.com/i/web/status/1900000000000000005",
+          },
+          {
+            headline: "月曜日の廃止が決定。新暦を導入。(Fallback)",
+            sourceId: "1900000000000000002",
+            sourceUrl: "https://x.com/i/web/status/1900000000000000002",
+          },
         ],
       });
     } finally {
@@ -407,7 +457,7 @@ export default function Page() {
 
                 {!loading && (
                   <div className="w-full max-w-5xl flex flex-wrap justify-center gap-6 py-10 pointer-events-auto overflow-visible">
-                    {result.fictitious_news.map((news, i) => (
+                    {result.news_items.map((item, i) => (
                       <motion.div
                         key={i} onClick={triggerScatter} 
                         className="glass-card p-6 rounded-2xl flex flex-col gap-4 min-h-[220px] w-full md:w-[30%] relative cursor-pointer bg-white/80 shadow-sm border border-white"
@@ -415,9 +465,22 @@ export default function Page() {
                         animate={stage === STAGES.SCATTERED ? { y: -2000, x: (i - 1) * 1000, rotate: (Math.random() - 0.5) * 1440, opacity: 0, scale: 0 } : { y: 0, opacity: 1, x: 0, rotate: 0, scale: 1 }}
                         transition={{ duration: 2.5, ease: [0.4, 0, 0.2, 1], delay: i * 0.1 }}
                       >
-                        <p className="text-lg font-bold leading-relaxed text-slate-800 text-center flex-1 flex items-center pointer-events-none">{news}</p>
-                        <div className="mt-auto pt-4 border-t border-black/5 flex justify-between items-center text-[10px] pointer-events-none">
+                        <p className="text-lg font-bold leading-relaxed text-slate-800 text-center flex-1 flex items-center pointer-events-none">{item.headline}</p>
+                        <div className="mt-auto space-y-3 pt-4 border-t border-black/5">
+                          {item.sourceUrl && (
+                            <a
+                              href={item.sourceUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              onClick={(event) => event.stopPropagation()}
+                              className="inline-flex items-center justify-center rounded-full border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-900 hover:text-slate-900"
+                            >
+                              元のXを見る
+                            </a>
+                          )}
+                          <div className="flex justify-between items-center text-[10px] pointer-events-none">
                           <span className="font-bold text-primary tracking-widest uppercase">Breaking News</span>
+                          </div>
                         </div>
                       </motion.div>
                     ))}
